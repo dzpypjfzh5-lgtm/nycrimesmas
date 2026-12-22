@@ -6,7 +6,7 @@
   --paper:#f3f7f8;--card:#fff;--ink:#14231f;--ink-2:#53635d;--line:#d3dddb;--line-2:#a9b9b5;--wash:#e6eeee;
   --pine:#1d6b4a;--berry:#c4213a;--gold:#e0a526;--ice:#cfe4ea;--focus:#1f6f9c;
   --tree:#1d6b4a;--tree-off:#0f4a32;--moon:#f6e7bd;--hill-1:#dcebee;--hill-2:#fff;--sky:#cfe4ea;--sea:#3fb0bd;--sand:#f3e2bd;
-  --hit:#1d7a50;--near:#c98a0c;--miss:#6c7a76;--key:#d9e3e2;--key-ink:#14231f;
+  --hit:#1d7a50;--near:#b27806;--miss:#6c7a76;--key:#d9e3e2;--key-ink:#14231f;
   --shadow:0 1px 0 rgba(20,35,31,.06),0 6px 18px -10px rgba(20,35,31,.35);
   --ui:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;--slab:'Zilla Slab',Georgia,serif;--black:'Pirata One','Old English Text MT',Georgia,serif;
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
@@ -16,7 +16,7 @@
   --paper:#0f1b22;--card:#182830;--ink:#eaf1ef;--ink-2:#a3b5b2;--line:#2c3f48;--line-2:#4b626c;--wash:#1f323b;
   --pine:#3fa377;--berry:#e8556b;--gold:#edbb4d;--ice:#2a4550;--focus:#7cc4ea;
   --tree:#256e50;--tree-off:#123f2d;--moon:#f6e7bd;--hill-1:#1b323d;--hill-2:#27424e;--sky:#13262f;--sea:#1b6a78;--sand:#8b7a55;
-  --hit:#2a8a5e;--near:#b57f14;--miss:#3a4a50;--key:#3b515b;--key-ink:#eef4f2;
+  --hit:#2a8a5e;--near:#a87410;--miss:#3a4a50;--key:#3b515b;--key-ink:#eef4f2;
   --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px -12px #000;color-scheme:dark}
 :root[data-theme=dark][data-season=south]{--paper:#0d1e22;--sky:#12343c}
 :root[data-contrast=high]{--hit:#d9571c;--near:#2f73c9}

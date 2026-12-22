@@ -40,7 +40,7 @@ const L = [
   // Frozen Pond: six characters and coal
   [2, 'Thin Ice', 7, over(clumps(6, 'abcdeg', 51), (r, c) => r === 5 ? (c % 2 ? undefined : '.') : undefined)],
   [2, 'Penguin Parade', 7, pat(6, (r, c, x) => (r % 2 ? 'cg' : 'gc')[Math.floor(x / 1.5) % 2 ? 0 : 1] === 'c' ? 'c' : 'gabd'[r >> 1 & 3])],
-  [2, 'Coal Seam', 7, over(clumps(7, 'abcde', 53), (r, c) => r === 2 && (c < 3 || c > 5) ? 'k' : undefined)],
+  [2, 'Coal Seam', 7, over(clumps(7, 'abcde', 53), (r, c) => r === 2 && (c === 1 || c === 7) ? 'k' : undefined)],
   [2, 'Skating Loop', 7, pat(8, (r, c, x) => { const d = Math.hypot((x - 4.5) / 1.15, r * G.RH - 3); return d > 3.7 ? '' : d > 2.6 ? 'c' : d > 1.5 ? 'd' : 'ga'[c % 2]; })],
   [2, 'Snowman', 7, ['..ccccc..', '...ccc..', '..ggggg..', '..gkgkg.', '..ggegg..', '.aaaaaa.', 'ggggggggg', 'gggkgggg', 'ggggggggg'].map((s, r) => s.slice(0, W(r)))],
   [2, 'Black Ice', 7, clumps(7, 'abcdeg', 57, .07)],
@@ -64,10 +64,10 @@ const L = [
   [3, 'The Summit', 6, clumps(9, 'abcdefg', 81, .04)],
   [3, 'Merry Whiteout', 6, clumps(9, 'abcdefg', 95, .06)]
 ];
-const raw = L.map((l, i) => { const S = { rows: l[3].slice(), par: 0, drop: 0 }; let cut = G.loose(S); cut.forEach(p => { S.rows[p[0]] = S.rows[p[0]].slice(0, p[1]) + '.' + S.rows[p[0]].slice(p[1] + 1); }); while (/^\.*$/.test(S.rows[S.rows.length - 1])) S.rows.pop(); if (cut.length) console.log('  trimmed ' + cut.length + ' unattached from ' + l[1]); S.rows.forEach((s, r) => { if (s.length !== W(r)) throw Error(l[1] + ' row ' + r + ' is ' + s.length); }); return { id: 's' + String(i + 1).padStart(2, '0'), ch: l[0], name: l[1], m: l[2], b: 1 + (l[0] > 1 ? 1 : 0), rows: S.rows }; });
+const raw = L.map((l, i) => { const S = { rows: l[3].slice(), par: 0, drop: 0 }; let cut = G.loose(S); cut.forEach(p => { S.rows[p[0]] = S.rows[p[0]].slice(0, p[1]) + '.' + S.rows[p[0]].slice(p[1] + 1); }); while (/^\.*$/.test(S.rows[S.rows.length - 1])) S.rows.pop(); if (cut.length) console.log('  trimmed ' + cut.length + ' unattached from ' + l[1]); S.rows.forEach((s, r) => { if (s.length !== W(r)) throw Error(l[1] + ' row ' + r + ' is ' + s.length); }); return { id: 's' + String(i + 1).padStart(2, '0'), ch: l[0], name: l[1], m: l[2], b: Math.max(1, l[0]), rows: S.rows }; });
 // The patterns above are tidy, and tidy means easy. Swap in stray pieces until the bot needs a decent number of shots,
 // then shorten the meter until it starts to feel pressed. Everything is seeded, so the output never changes by accident.
-const AIM = [{ shots: 8, win: 1, m: [9, 7] }, { shots: 14, win: .9, m: [8, 6] }, { shots: 19, win: .75, m: [8, 6] }, { shots: 24, win: .6, m: [7, 5] }];
+const AIM = [{ shots: 8, win: 1, m: [9, 7] }, { shots: 14, win: .9, m: [8, 6] }, { shots: 19, win: .75, m: [8, 7] }, { shots: 24, win: .6, m: [7, 6] }];
 function stray(l, share, seed) { const q = rng(seed * 733 + 5), ks = [...new Set(l.rows.join('').replace(/[.k]/g, ''))]; return l.rows.map(s => [...s].map(v => v === '.' || v === 'k' || q() > share ? v : ks[Math.floor(q() * ks.length)]).join('')); }
 function trial(l, n) { let w = 0, sh = 0; for (let i = 0; i < n; i++) { const S = play(l, i * 131 + 7); if (S.over === 'won') { w++; sh += S.shots; } } return { rate: w / n, shots: w ? sh / w : 99 }; }
 function tune(l, i) {

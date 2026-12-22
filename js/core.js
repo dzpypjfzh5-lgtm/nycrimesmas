@@ -128,7 +128,7 @@
   CM.register = def => { CM.games.push(def); CM.byId[def.id] = def; };
   let current = null, routeToken = 0;
   const main = () => $('#app');
-  function unmount() { CM.closeSheets(); if (current) { if (current.timer) current.timer.stop(); if (current.game && current.game.destroy) current.game.destroy(); } current = null; }
+  function unmount() { CM.closeSheets(); document.querySelectorAll('.burst').forEach(b => b.remove()); if (current) { if (current.timer) current.timer.stop(); if (current.game && current.game.destroy) current.game.destroy(); } current = null; }
   const levelsOf = def => def.levels();
   function nextLevel(def, after) {
     if (def.next) return def.next(after);
