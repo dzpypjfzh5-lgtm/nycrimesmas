@@ -1,0 +1,6 @@
+{
+  "name": "crimesmas-tools",
+  "private": true,
+  "description": "Offline puzzle generators and checks. The site itself needs none of this.",
+  "dependencies": { "wordlist-english": "1.2.1" }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f7f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Crimesmas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="The twelve games of Crimesmas: word games, crosswords, logic puzzles and a cannon, all festive.">
+<meta property="og:title" content="The NY Crimesmas">
+<meta property="og:description" content="Twelve festive puzzle games. No adverts, no clock unless you want one.">
+<title>The NY Crimesmas</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/pirata-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Set the theme before first paint so dark mode never flashes white.
+  try { var s = JSON.parse(localStorage.getItem('cm:settings') || '{}'), d = document.documentElement;
+    d.dataset.theme = s.look === 'dark' || (s.look !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; d.dataset.season = s.season || 'north'; } catch (e) {}
+</script>
+</head>
+<body>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2rem;font-family:sans-serif">These games need JavaScript switched on.</p></noscript>
+<script src="data/index.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script src="js/games/yuledle.js"></script>
+<script src="js/games/jumper.js"></script>
+<script src="js/games/snowed-logic.js"></script>
+<script src="js/games/snowed.js"></script>
+<script src="js/games/birds.js"></script>
+<script src="js/games/crossword.js"></script>
+<script src="js/games/pips.js"></script>
+<script src="js/games/bee.js"></script>
+<script src="js/games/tinsel.js"></script>
+<script src="js/games/sudoku.js"></script>
+<script src="js/games/boxing.js"></script>
+<script>CM.start();</script>
+</body>
+</html>
