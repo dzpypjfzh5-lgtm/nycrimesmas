@@ -68,7 +68,7 @@ const T = {
       await open('pips', p.id); const used = new Set();
       for (const [k, cells] of p.s.entries()) {
         const v = p.v[k], d = p.d.findIndex((q, i) => !used.has(i) && ((q[0] === v[0] && q[1] === v[1]) || (q[0] === v[1] && q[1] === v[0]))); used.add(d); const a = p.d[d][0] === v[0] ? cells : cells.slice().reverse(), dx = a[1] % p.w - a[0] % p.w, dy = (a[1] / p.w | 0) - (a[0] / p.w | 0), rot = dx === 1 ? 0 : dy === 1 ? 1 : dx === -1 ? 2 : 3;
-        const dom = page.locator('.pp-d[data-d="' + d + '"]'); for (let r = 0; r < rot; r++) { await page.mouse.click(...await centre(dom)); } const A = await centre(page.locator('.pp-c[data-i="' + a[0] + '"]')), B = await centre(page.locator('.pp-c[data-i="' + a[1] + '"]')); await drag([await centre(dom), [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]]); const at = (await save('pips')).state[p.id].at[d]; ok(at && at[0] === a[0] && at[1] === a[1], p.id + ': domino ' + p.d[d] + ' landed at ' + at + ', wanted ' + a);
+        const dom = page.locator('.pp-d[data-d="' + d + '"]'); for (let r = 0; rot && r <= rot; r++) { await page.mouse.click(...await centre(dom)); } /* the first tap picks it up */ const A = await centre(page.locator('.pp-c[data-i="' + a[0] + '"]')), B = await centre(page.locator('.pp-c[data-i="' + a[1] + '"]')); await drag([await centre(dom), [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]]); const at = (await save('pips')).state[p.id].at[d]; ok(at && at[0] === a[0] && at[1] === a[1], p.id + ': domino ' + p.d[d] + ' landed at ' + at + ', wanted ' + a);
         if (k === 1) { await page.reload(); await page.waitForSelector('.pp-d.on'); }
       }
       await result('Pips ' + p.id, /served/);

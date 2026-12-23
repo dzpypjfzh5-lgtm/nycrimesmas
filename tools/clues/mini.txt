@@ -14,7 +14,7 @@ MAGI|Three travellers with rather impractical gifts
 ##SKI #EPIC WROTE OGRE# NOT##
 SKI|Go downhill, deliberately
 EPIC|Like The Lord of the Rings, or a marathon present-opening
-WROTE|Put a list in the post to Santa, first
+WROTE|Put pen to paper for Santa
 OGRE|Shrek, for one
 NOT|"___ even a mouse"
 SPORT|What's on telly on Boxing Day
@@ -39,7 +39,7 @@ SAW## HEAT# YOKED #NEAR ##SKY
 SAW|"I ___ Mommy kissing Santa Claus"
 HEAT|Reason to have a cold Christmas lunch
 YOKED|Joined, like a pair of oxen at the stable
-NEAR|"Do you hear what I hear?" distance
+NEAR|Close, as Christmas is on the 23rd
 SKY|Reindeer thoroughfare
 SHY|Lacking the nerve for charades
 AEON|How long it is until Christmas, aged five
@@ -65,14 +65,14 @@ REFER|Send to a specialist
 UNTIE|Open a present the patient way
 SCENE|Nativity display
 HENS|Three French ones
-PENCE|Six of them were hidden in the pudding
+PENCE|Six___: lucky coin in a Christmas pudding
 OFTEN|How frequently "All I Want for Christmas" is played
 REINS|Santa holds them
 TREE|Place for a partridge
 RUSH|Last-minute shoppers do it
 @m07
 #PEST #ALTO ENVOY VEER# ELSE#
-PEST|Kevin McCallister, according to Buzz
+PEST|Annoying little brother, say
 ALTO|Carol part below soprano
 ENVOY|Diplomatic messenger, like Gabriel
 VEER|Change direction, as an elf-driven sleigh might
@@ -129,7 +129,7 @@ HAT|It brought Frosty to life
 ACID|Lemon juice, for one
 MELON|Watery wedge at a summer Christmas
 DEVO|"Whip It" band in flowerpot hats
-SEW|Attach a carrot-shaped button, say
+SEW|Attach a button, say
 @m12
 ##FIR #TIDE DARED ELSA# WET##
 FIR|Tree that keeps its needles, in theory
@@ -168,7 +168,7 @@ NOSE|It's a carrot, on a snowman
 LAW|Jude of "The Holiday"
 @m15
 EGG## LORD# FLOOR #DATA ##NET
-EGG|One of six from a goose a-laying
+EGG|What each of six geese was a-laying
 LORD|One of ten leaping
 FLOOR|Where the wrapping paper ends up
 DATA|A naughty-or-nice list, to an accountant
@@ -189,12 +189,12 @@ CORAL|What the Great Barrier Reef is made of
 ACIDS|They turn litmus red
 KOALA|Gum tree dweller
 EASY|"___ peel" (satsuma's selling point)
-CASE|Luggage left behind in the Home Alone rush
+CASE|It gets packed for Christmas at Nan's
 @m17
 BOW## ONES# OCEAN #EDGE ##YET
 BOW|Finishing touch on a present
 ONES|"Loved ___"
-OCEAN|What's behind an Australian Christmas
+OCEAN|What Santa spends most of the night flying over
 EDGE|Where the jigsaw begins
 YET|"The Ghost of Christmas ___ to Come"
 BOO|Panto audience's cry
@@ -242,7 +242,7 @@ LOT|"I don't want a ___ for Christmas"
 ##HAM #SALE BURST UNDO# SKY##
 HAM|Bone-in Christmas favourite
 SALE|Boxing Day attraction
-BURST|What a balloon does by New Year's Day
+BURST|What every balloon has done by New Year's Day
 UNDO|Loosen, as a belt after lunch
 SKY|Where to look at midnight on the 24th
 HARDY|Laurel's partner
@@ -288,14 +288,14 @@ GREY|Slush's colour
 USE|What nobody can find for a fondue set
 @m25
 ICE## NULL# KEVIN #DEVO ##SET
-ICE|Rink surface
+ICE|What an igloo ends up as, given time
 NULL|Void's partner
 KEVIN|He was home, alone
-DEVO|"Whip It" group
+DEVO|Band whose name is short for "de-evolution"
 SET|Lay, as the Christmas table
-INK|Red stuff on a Christmas card, perhaps
+INK|It runs out halfway through the Christmas cards
 CUED|Prompted the third shepherd
-ELVES|They're not on the shelf in shoemaker stories
+ELVES|The shoemaker's night shift
 LIVE|How the Carols by Candlelight are broadcast
 NOT|"'Twas the night... ___ a creature was stirring"
 @m26
@@ -326,10 +326,10 @@ CRIB|Away in a manger, there wasn't one for a bed
 ##JOY #ROBE MELON OGLE# BOY##
 JOY|Comfort's partner in tidings
 ROBE|Shepherd's costume, or a dressing gown
-MELON|Rockmelon, for example
+MELON|Honeydew, for example
 OGLE|Look at a shop window, longingly
 BOY|"The Little Drummer ___"
-JOLLY|Holly's rhyming adjective
+JOLLY|Holly's partner in a Burl Ives song title
 OBOE|The duck, in "Peter and the Wolf"
 YEN|A longing
 REGO|Aussie car owner's annual bill
@@ -386,7 +386,7 @@ RED|Holly berry hue
 ##PIE #SONG OWING VANS# ANT##
 PIE|Dessert with a lattice top
 SONG|"White Christmas", for one
-OWING|In debt come January
+OWING|Still to be paid, come January
 VANS|Parcel couriers' fleet
 ANT|Uninvited guest at a summer Christmas picnic
 POINT|What the Ghost of Christmas Yet to Come does, silently
@@ -416,7 +416,7 @@ INS|Fill-___ (temporary Santas)
 HILLS|"Over the ___ we go, laughing all the way"
 ALTO|Part for a lower female voice
 TOY|Yo-yo or teddy
-LAIN|Slept in until noon on Boxing Day, having ___ awake
+LAIN|Been horizontal since lunch, having ___ down
 SKI|What to do at Thredbo, but not in December
 @m36
 ##BET GRAVY OUTER ALONE TEN##

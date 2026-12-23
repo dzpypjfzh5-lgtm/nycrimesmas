@@ -76,7 +76,7 @@
         rows[r].t.forEach((t, i) => { t.classList.remove('full', 'ghost'); t.textContent = g[i]; setTimeout(() => { if (dead) return; t.classList.add('flip'); setTimeout(() => { t.dataset.s = sc[i]; }, step ? 130 : 0); }, i * step); });
         setTimeout(() => { if (dead) return; paintRow(r, g, sc); paintKeys(); busy = false; if (S.over) end(); else paintCur(); }, N * step + 160);
       }
-      function tally(won) { ctx.stats(s => { s.played = (s.played || 0) + 1; s.dist = s.dist || {}; if (won) { s.won = (s.won || 0) + 1; s.streak = (s.streak || 0) + 1; s.best = Math.max(s.best || 0, s.streak); s.dist[S.g.length] = (s.dist[S.g.length] || 0) + 1; } else s.streak = 0; }); }
+      function tally(won) { ctx.stats(s => { s.seen = s.seen || {}; if (s.seen[level.id]) return; s.seen[level.id] = 1; s.played = (s.played || 0) + 1; s.dist = s.dist || {}; if (won) { s.won = (s.won || 0) + 1; s.streak = (s.streak || 0) + 1; s.best = Math.max(s.best || 0, s.streak); s.dist[S.g.length] = (s.dist[S.g.length] || 0) + 1; } else s.streak = 0; }); }
       function statsView() {
         const s = CM.gameSave('yuledle').stats, d = s.dist || {}, top = Math.max(1, ...Object.values(d)), pc = s.played ? Math.round((s.won || 0) / s.played * 100) : 0;
         return [el('div.stat-row', {}, [[s.played || 0, 'Played'], [pc + '%', 'Solved'], [s.streak || 0, 'Streak'], [s.best || 0, 'Best streak']].map(x => el('div', {}, el('b', { text: x[0] }), el('small', { text: x[1] })))),

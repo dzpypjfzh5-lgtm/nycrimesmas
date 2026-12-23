@@ -46,7 +46,7 @@ CM_DATA.birds = [
     { n: 'Shades of white', w: ['IVORY','PEARL','CREAM','ECRU'] },
     { n: 'Snow___', w: ['BALL','FLAKE','DRIFT','PLOUGH'] } ] },
   { id: 'b10', g: [
-    { n: 'Kevin’s booby traps in Home Alone', w: ['PAINT CANS','BLOWTORCH','IRON','TARANTULA'] },
+    { n: 'Kevin’s defences in Home Alone', w: ['PAINT CANS','BLOWTORCH','IRON','TARANTULA'] },
     { n: 'Golf clubs', w: ['WEDGE','PUTTER','DRIVER','WOOD'] },
     { n: 'Spiders', w: ['FUNNEL-WEB','REDBACK','HUNTSMAN','WOLF'] },
     { n: 'Home___', w: ['SICK','WORK','STEAD','SPUN'] } ] },
@@ -82,7 +82,7 @@ CM_DATA.birds = [
     { n: 'Uncles', w: ['SCROOGE','SAM','FESTER','VERNON'] } ] },
   { id: 'b17', g: [
     { n: 'For wrapping presents', w: ['TAPE','RIBBON','BOW','TAG'] },
-    { n: 'Beats, and is beaten by, rock (extended edition)', w: ['PAPER','SCISSORS','LIZARD','SPOCK'] },
+    { n: 'Rock’s opponents (extended edition)', w: ['PAPER','SCISSORS','LIZARD','SPOCK'] },
     { n: 'Parts of a ship', w: ['STERN','HULL','MAST','KEEL'] },
     { n: 'Playground games', w: ['HOPSCOTCH','MARBLES','LEAPFROG','HIDE-AND-SEEK'] } ] },
   { id: 'b18', g: [
@@ -93,7 +93,7 @@ CM_DATA.birds = [
   { id: 'b19', g: [
     { n: 'Parts of a candle', w: ['WICK','WAX','FLAME','HOLDER'] },
     { n: 'The Advent candles', w: ['HOPE','PEACE','JOY','LOVE'] },
-    { n: 'Heard at a tennis match', w: ['DEUCE','LET','ACE','VOLLEY'] },
+    { n: 'Heard at a tennis match', w: ['DEUCE','LET','ACE','FAULT'] },
     { n: 'Famous Bobs', w: ['DYLAN','MARLEY','ROSS','CRATCHIT'] } ] },
   { id: 'b20', g: [
     { n: 'Given under the mistletoe', w: ['SMOOCH','SNOG','SMACKER','PASH'] },
@@ -154,7 +154,7 @@ CM_DATA.birds = [
     { n: 'Santa’s other names', w: ['KRIS KRINGLE','ST NICK','PÈRE NOËL','SINTERKLAAS'] },
     { n: 'Family at the table', w: ['COUSIN','AUNT','NEPHEW','GRANDPA'] },
     { n: 'Famous Nicks', w: ['CAVE','HORNBY','FROST','KYRGIOS'] },
-    { n: 'Sounds like ___ clause', w: ['SANTA','MAIN','RELATIVE','SUBORDINATE'] } ] },
+    { n: '___ clause (or Claus)', w: ['SANTA','MAIN','RELATIVE','SUBORDINATE'] } ] },
   { id: 'b32', g: [
     { n: 'Films set at Christmas', w: ['ELF','GREMLINS','DIE HARD','HOME ALONE'] },
     { n: 'Fantasy folk', w: ['ORC','DWARF','HOBBIT','GOBLIN'] },
@@ -164,7 +164,7 @@ CM_DATA.birds = [
     { n: 'In the fire', w: ['EMBER','ASH','FLAME','SPARK'] },
     { n: 'Swiss ___', w: ['ROLL','ARMY KNIFE','CHEESE','WATCH'] },
     { n: 'Places to write things down', w: ['JOURNAL','DIARY','REGISTER','LEDGER'] },
-    { n: '___ log', w: ['YULE','CATA','BACK','DIA'] } ] },
+    { n: '___ log', w: ['YULE','WATER','BACK','CAPTAIN’S'] } ] },
   { id: 'b34', g: [
     { n: 'Festivals', w: ['HANUKKAH','KWANZAA','DIWALI','SATURNALIA'] },
     { n: 'Hanukkah traditions', w: ['LATKES','MENORAH','GELT','DREIDEL'] },

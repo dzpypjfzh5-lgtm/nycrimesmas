@@ -8,7 +8,7 @@
   const rule = r => r.t === '=' ? '=' : r.t === '!' ? '≠' : r.t === 's' ? String(r.n) : r.t ? r.t + r.n : '';
   CM.register({
     id: 'pips', day: 6, name: 'Pudding Pips', nyt: 'Pips', reason: 'the most pips on a half', tag: 'Dominoes with strict instructions', color: '#6b4026', unit: 'Board', files: ['data/pips.js'], total: CM_DATA.counts.pips, timed: true, levels,
-    help: '<p>Cover the whole board with the dominoes. Each coloured region has a rule about the pips inside it:</p><ul><li><b>A number</b>: the pips in the region add up to exactly that.</li><li><b>=</b>: every half in the region is the same.</li><li><b>≠</b>: every half in the region is different.</li><li><b>&lt;5</b> or <b>&gt;5</b>: the total is less than, or more than, the number.</li><li><b>No badge</b>: anything goes.</li></ul><p>Drag a domino onto the board; tap it to turn it. You can also tap a domino in the tray and then tap an empty square. Drag it off to put it back. A domino may straddle two regions, and matching ends don’t need to touch. A region’s badge gets a tick when its rule is met and turns red when it’s full but wrong.</p>',
+    help: '<p>Cover the whole board with the dominoes. Each coloured region has a rule about the pips inside it:</p><ul><li><b>A number</b>: the pips in the region add up to exactly that.</li><li><b>=</b>: every half in the region is the same.</li><li><b>≠</b>: every half in the region is different.</li><li><b>&lt;5</b> or <b>&gt;5</b>: the total is less than, or more than, the number.</li><li><b>No badge</b>: anything goes.</li></ul><p>Drag a domino onto the board, or tap it and then tap an empty square. Tap it again to turn it. Drag it off to put it back. A domino may straddle two regions, and matching ends don’t need to touch. A region’s badge gets a tick when its rule is met and turns red when it’s full but wrong.</p>',
     mount(ctx) {
       const P = ctx.level.p, W = P.w, H = P.h, reg = {}, cellsIn = P.r.flatMap(r => r.c); P.r.forEach((r, k) => r.c.forEach(c => { reg[c] = k; }));
       // Greedy colouring so neighbouring regions never share a colour.
@@ -16,10 +16,9 @@
       const D = P.d.length, fresh = () => ({ at: Array(D).fill(null), rot: Array(D).fill(0), hinted: [], help: 0, over: '' });
       let S = ctx.saved && Array.isArray(ctx.saved.at) && ctx.saved.at.length === D ? ctx.saved : fresh(), armed = -1, drag = null;
       const board = el('div.pp-board', { style: '--w:' + W + ';--h:' + H }), tray = el('div.pp-tray.hide-done');
-      const trayRows = D > 8 ? 3 : 2;
-      ctx.root.style.setProperty('--tray', (trayRows * 48 + 8) + 'px');
+      [['--tray4', 4], ['--tray3', 3]].forEach(([k, across]) => ctx.root.style.setProperty(k, (Math.max(2, Math.ceil(D / across)) * 50 + 4) + 'px')); // room for the dominoes, four or three to a row
       ctx.root.append(el('div.stage', {}, board), tray);
-      ctx.tools([{ icon: CMI.bulb, label: 'Hint', fn: hint }, { icon: CMI.undo, label: 'Take everything off', fn: () => { if (S.over || !S.at.some(Boolean)) return; CM.confirm('Clear the board?', 'Every domino goes back to the tray.', 'Clear it', () => { const h = S.help; S = fresh(); S.help = h; ctx.save(S); draw(); }); } }, { icon: CMI.clock, label: 'Timer', pressed: String(CM.settings.timers), fn: e => { CM.settings.timers = !CM.settings.timers; CM.store.set('settings', CM.settings); e.currentTarget.setAttribute('aria-pressed', String(CM.settings.timers)); CM.syncTimer(); } }]);
+      ctx.tools([{ icon: CMI.bulb, label: 'Hint', fn: hint }, { icon: CMI.restart, label: 'Take everything off', fn: () => { if (S.over || !S.at.some(Boolean)) return; CM.confirm('Clear the board?', 'Every domino goes back to the tray.', 'Clear it', () => { const h = S.help; S = fresh(); S.help = h; ctx.save(S); draw(); }); } }, { icon: CMI.clock, label: 'Timer', pressed: String(CM.settings.timers), fn: e => { CM.settings.timers = !CM.settings.timers; CM.store.set('settings', CM.settings); e.currentTarget.setAttribute('aria-pressed', String(CM.settings.timers)); CM.syncTimer(); } }]);
 
       const second = (c, r) => { const x = c % W + STEP[r][0], y = (c / W | 0) + STEP[r][1]; return x < 0 || y < 0 || x >= W || y >= H ? -1 : y * W + x; };
       const cover = d => { const o = {}; S.at.forEach((p, i) => { if (p && i !== d) { o[p[0]] = i; o[p[1]] = i; } }); return o; };
@@ -45,7 +44,7 @@
       function commit() { armed = -1; const all = S.at.every(Boolean), v = values(); if (all && P.r.every(r => status(r, v) === 'ok')) S.over = 'won'; ctx.save(S); draw(); if (S.over) end(); else if (all) CM.toast('Not quite. Look for red badges'); }
       function turn(d) {
         if (S.over || S.hinted.includes(d)) return; const p = S.at[d];
-        if (!p) { S.rot[d] = (S.rot[d] + 1) % 4; armed = d; ctx.save(S); return draw(); }
+        if (!p) { if (armed === d) S.rot[d] = (S.rot[d] + 1) % 4; armed = d; ctx.save(S); return draw(); }
         for (let k = 1; k < 4; k++) { const r = (S.rot[d] + k) % 4, f = fits(d, p[0], r); if (f) { S.rot[d] = r; S.at[d] = f; return commit(); } }
         S.at[d] = [p[1], p[0]]; S.rot[d] = (S.rot[d] + 2) % 4; commit();
       }

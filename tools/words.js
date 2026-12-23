@@ -13,12 +13,14 @@ const BLOCK_STEMS = ['fuck','shit','cunt','nigg','fagg','slut','whor','wank','tw
   'boob','tits','titt','arse','ass','asses','cock','cocks','dick','dicks','bugger','sodom','prostit','brothel','hooker',
   'pimp','horny','horni','bimbo','tranny','cocaine','enema','feces','faeces','rectum','rectal','boner',
   'bollock','goddam','damn','jism','jizz','smegma','cum','cums','tit','fag','fags','hag','sex',
-  'sexy','sexed','sexes','sexing','raper','raping','hoer','hoes','hos','lez','pube','pubes','pubic','slag','skank','tart','tarts','tarted'];
+  'sexy','sexed','sexes','sexing','raper','raping','hoer','hoes','hos','lez','pube','pubes','pubic','slag','skank'];
 const EXACT = new Set(['ass','asses','tit','tits','cum','cums','fag','fags','hag','sex','sexy','sexed','sexes','sexing',
-  'cock','cocks','dick','dicks','anal','anus','arse','arses','coon','coons','tart','tarts','tarted','hos','hoer','slag','slags',
+  'cock','cocks','dick','dicks','anal','anus','arse','arses','coon','coons','hos','hoer','slag','slags',
   'homo','homos','spic','spics','wop','wops','dago','rape','raped','rapes','rapist','rapists','raper','raping','turd','turds',
   'crap','craps','crappy','nazi','nazis','semen','boob','boobs','lez','pube','pubes','pubic','pimp','pimps','chink','chinks',
-  'negro','negroes','kike','kikes','gook','gooks','queer','queers','dyke','dykes','incest','heroin','clit','clits','hymen','hymens','frig','frigs','frigged','frigging','fugs','dugs','bint','bints','wog','wogs','abo','abos','lynches','lynching','titties','titty','porn','porno','lynch','lynched']);
+  'negro','negroes','kike','kikes','gook','gooks','queer','queers','dyke','dykes','incest','heroin','clit','clits','hymen','hymens','frig','frigs','frigged','frigging','fugs','dugs','bint','bints','wog','wogs','abo','abos','lynches','lynching','titties','titty','porn','porno','lynch','lynched',
+  'labia','labial','penile','rimming','shag','shags','shagged','shagging','eunuch','eunuchs','toke','tokes','toked','toking','narc','narcs','sod','sods','terf','cootch','nance','nancy','effing','haole','haoles',
+  'ghetto','ghettos','sissy','sissies','moron','morons','wino','winos','hags','spaz','gimp','gimps','harlot','harlots','gash','gashes','lech','goy','goyim','redskin','redskins','squaw','squaws','papist','papists','mammy','fistula']);
 const LOOSE = BLOCK_STEMS.filter(s => !EXACT.has(s) && s.length >= 4 && !['raper','sexed'].includes(s));
 function clean(w) {
   if (EXACT.has(w)) return false;

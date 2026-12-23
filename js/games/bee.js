@@ -3,7 +3,7 @@
   'use strict';
   const { el } = CM; let list = null;
   const levels = () => list || (list = CM_DATA.bee.map((b, i) => ({ id: b.id, n: i + 1, b: Object.assign(b, { note: CM.typo(b.note || '') }) })));
-  const RANKS = [[0, 'Lump of Coal'], [.02, 'Stocking Stuffer'], [.05, 'Carol Singer'], [.08, 'Mince Pie'], [.15, 'Elf'], [.25, 'Head Elf'], [.4, 'Reindeer'], [.5, 'Rudolph'], [.7, 'Santa'], [1, 'Christmas Miracle']], SANTA = 8;
+  const RANKS = [[0, 'Lump of Coal'], [.02, 'Stocking Filler'], [.05, 'Carol Singer'], [.08, 'Mince Pie'], [.15, 'Elf'], [.25, 'Head Elf'], [.4, 'Reindeer'], [.5, 'Rudolph'], [.7, 'Santa'], [1, 'Christmas Miracle']], SANTA = 8;
   CM.register({
     id: 'bee', day: 7, name: 'Jingle Bee', nyt: 'Spelling Bee', reason: 'letters to use', tag: 'How many words from seven letters?', color: '#c07c10', unit: 'Hive', files: ['data/bee.js'], total: CM_DATA.counts.bee, levels,
     help: '<p>Make as many words as you can from the seven letters.</p><ul><li>Four letters or more.</li><li>Every word must use the <b>middle letter</b>.</li><li>Letters can be used more than once.</li></ul><p>Four-letter words score 1. Longer words score a point a letter. A <b>pangram</b> uses all seven letters and earns 7 extra; there’s at least one festive pangram in every hive.</p><p>You climb from Lump of Coal to <b>Santa</b> at 70% of the points, which finishes the hive. Finding everything is a Christmas Miracle. Rarer words that aren’t on the main list still count as bonus points.</p>',

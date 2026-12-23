@@ -9,7 +9,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Pro
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   e.respondWith((async () => {
-    const cache = await caches.open(CACHE), key = e.request.mode === 'navigate' ? './' : e.request, saved = await cache.match(key, { ignoreSearch: true });
+    const cache = await caches.open(CACHE), key = e.request.mode === 'navigate' && /\/(index\.html)?$/.test(u.pathname) ? './' : e.request, saved = await cache.match(key, { ignoreSearch: true });
     const net = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) cache.put(key, r.clone()); return r; });
     if (!saved) return net;
     net.catch(() => {}); return Promise.race([net.then(r => r.ok ? r : saved, () => saved), new Promise(ok => setTimeout(() => ok(saved), 3000))]);

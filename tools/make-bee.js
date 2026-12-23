@@ -1,11 +1,25 @@
 // Jingle Bee: seven letters, one compulsory. Each hive is seeded with a festive pangram.
 'use strict';
 const fs = require('fs'), path = require('path');
-const { upTo } = require('./words');
+const { upTo, americanOnly } = require('./words');
 const core50 = upTo(50), core35 = upTo(35), wide = upTo(70);
 // Words worth having that SCOWL files under proper nouns or slang.
 const EXTRA = ['santa', 'noel', 'xmas', 'elfin', 'yuletide', 'tinselled', 'pressie', 'prezzie', 'pavlova', 'esky', 'barbie'];
 EXTRA.forEach(w => wide.add(w));
+['girlie', 'bento', 'etude', 'toon', 'nano', 'haute', 'ahold'].forEach(w => wide.add(w));
+// Everyday words SCOWL's smaller lists miss.
+['tech', 'melee', 'clientele', 'tart', 'arty', 'paella'].forEach(w => { core50.add(w); core35.add(w); });
+// In the dictionary, but nobody should need them for a full score. American spellings go the same way. They still count as bonus words.
+const ODD = new Set(('pwning piing dunging duding tiffing gowning gooses anons baas barrener rottener wryer bani kenned kens rifer cark carked welkin legmen missilery reefer '
+  + 'reefing reffing reemerge reemerging lite valor mold molds dike diked calk calked calking wiener appall limier liming limn limning lisle llano llanos lath helot chary cochlea cochleae calcine calcining '
+  + 'gibing griming hafts hatted hennaed jell jells jelling leis limy madman madams messily mien miring modal modals mods newel nibs palling parring pepping pigging pilling pooh poohs phosphors rarefy raga ragas reeve '
+  + 'ridding ridging riming sagest schuss schusses schussed secs skeet slake slakes slyer sops spoor spoors stiffing suffusing surrey surreys teed tiff tiffs tufting twigging twinging twitting unfits unfitting unhand unhanded '
+  + 'unheeded ungrudging varlet verily vilely wanna gotta lemme wigging wight witting wittier wittiest woos wowing yeses yuks boobed boned boner drugging fingering botnet acacia backing doodad doodads emcee fief gabbing gases iffier '
+  + 'adman agates bating boded bootee bounden budded bunted burgs cahoot careen centime clerked clime duded dunned ekes endue endued ewer falloff falloffs fierier gabs gonging gunrunning immuring inuring jape lagniappe licit lieges lividly mermen minim nacre negligees '
+  + 'paining papilla papillae paean pealing pended pepped pieing piked pinked pipping prawning prig prows senselessness tabbing totting triter tritely trues usurer usurers uvula uvular weer wile ells emetic gelling haft finis minima pippin stutterer stutterers stenches '
+  + 'inelegance inkwell lintel linnet lyres mimetic niacin overate rerun revere scenting stabbings stuffings swabs taffeta taffy theta tyke tykes vole whit whiting furring lugs lilting lilted keened keenest keens').split(' '));
+americanOnly().forEach(w => ODD.add(w));
+['swabs', 'vole', 'theta', 'inkwell', 'taffy', 'acacia', 'overate', 'revere', 'niacin', 'whiting', 'gases', 'rerun', 'lugs', 'madman'].forEach(w => ODD.delete(w)); // fair enough
 
 // word : why it's here (shown when the player finds it)
 const SEEDS = `
@@ -86,12 +100,12 @@ for (const [w, note] of SEEDS) {
   const set = [...new Set(w)];
   if (set.length !== 7) { skipped.push(w + ':' + set.length); continue; }
   const inSet = x => x.length >= 4 && [...x].every(c => set.includes(c));
-  const wideAll = [...wide].filter(inSet);
+  const wideAll = [...new Set([...wide, ...core50])].filter(inSet);
   let best = null, coreAll;
   // A generous letter set (anything with S and E) falls back to commoner words
   // so that no hive asks for a hundred answers.
   for (const core of [core50, core35]) {
-    coreAll = [...core].filter(inSet);
+    coreAll = [...core].filter(x => inSet(x) && (x === w || !ODD.has(x)));
     if (best) break;
     for (const c of set) {
     const cw = coreAll.filter(x => x.includes(c));

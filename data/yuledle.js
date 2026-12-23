@@ -31,7 +31,14 @@ CM_DATA.yuledle = [
     GLASS TOWER HEIST VAULT RADIO THIEF
     GRUBER POWELL ARGYLE WILLIS YIPPEE POLICE
     MCCLANE RICKMAN HOSTAGE HELIPAD TWINKIE GENNARO
-    NAKATOMI BAREFOOT ELEVATOR SHOOTOUT FIREHOSE DETONATE` },
+    NAKATOMI BAREFOOT ELEVATOR SHOOTOUT FIREHOSE DETONATE`, notes: {
+    VENT: 'How McClane gets about.',
+    LIMO: 'Argyle spends most of the film in one.',
+    VEST: 'White at the start.',
+    LAPD: 'Sergeant Powell’s lot.',
+    GENNARO: 'The surname Holly uses at work.',
+    TWINKIE: 'Powell says they’re for his wife.',
+    BAREFOOT: 'How McClane spends the party, on advice from a man on the plane.' } },
   { id: 'nightmare', name: 'What’s This?', hint: 'The Nightmare Before Christmas', icon: '🎃', words: `
     JACK ZERO LOCK BATS MOON BONE
     SALLY SHOCK OOGIE GHOST MAYOR WITCH
@@ -43,7 +50,37 @@ CM_DATA.yuledle = [
     BUDDY KEVIN GIZMO KLAUS POLAR JOVIE
     BAILEY MOGWAI CULKIN KERMIT BANDIT STRIPE
     KRINGLE MUPPETS MIRACLE EXPRESS RALPHIE FERRELL
-    CLARENCE GREMLINS GRISWOLD SCROOGED MACAULAY ACTUALLY` },
+    CLARENCE GREMLINS GRISWOLD SCROOGED MACAULAY ACTUALLY`, notes: {
+    MARV: 'The taller Wet Bandit.',
+    ZUZU: 'George Bailey’s little girl, whose petals end up in his pocket.',
+    BUZZ: 'Kevin’s big brother. Keeps a tarantula.',
+    LOVE: 'Actually, it’s a film.',
+    LAMP: 'Shaped like a leg, and a major award, in A Christmas Story.',
+    LOST: 'Kevin’s predicament in New York, in Home Alone 2.',
+    BUDDY: 'Will Ferrell’s elf.',
+    KEVIN: 'Eight years old and home alone.',
+    GIZMO: 'The mogwai to keep dry.',
+    KLAUS: 'The 2019 cartoon with the reluctant postman.',
+    POLAR: 'The Express that runs to the North Pole.',
+    JOVIE: 'The department-store elf who sings in the shower.',
+    BAILEY: 'George, who finds out it’s a wonderful life.',
+    MOGWAI: 'No bright light, no water, no food after midnight.',
+    CULKIN: 'Macaulay, who played Kevin.',
+    KERMIT: 'Bob Cratchit, in the Muppets’ Christmas Carol.',
+    BANDIT: 'A Wet one, in Home Alone.',
+    STRIPE: 'The gremlin with the white mohawk.',
+    KRINGLE: 'Kris, on trial in Miracle on 34th Street.',
+    MUPPETS: 'They did Dickens with Michael Caine in 1992.',
+    MIRACLE: 'It happened on 34th Street.',
+    EXPRESS: 'The Polar one has Tom Hanks in several of the seats.',
+    RALPHIE: 'Wants an air rifle in A Christmas Story.',
+    FERRELL: 'Will, in the yellow tights.',
+    CLARENCE: 'The angel still waiting for his wings.',
+    GREMLINS: 'The 1984 case against giving pets for Christmas.',
+    GRISWOLD: 'Clark, owner of 25,000 fairy lights.',
+    SCROOGED: 'Bill Murray as a mean TV boss, 1988.',
+    MACAULAY: 'Culkin. His brother Kieran is in Home Alone too.',
+    ACTUALLY: 'The second word of a Richard Curtis film.' } },
   { id: 'carols', name: 'Hark!', hint: 'Carols, songs & the people who sing them', icon: '🎶', words: `
     HARK SING KING DRUM WHAM BING
     NIGHT CHOIR HYMNS WHITE PEACE ORGAN
@@ -61,7 +98,17 @@ CM_DATA.yuledle = [
     JACOB MISER HEART MOUSE JELLY STAVE
     MARLEY SPIRIT CHAINS CRUTCH HUMBUG GRINCH
     SCROOGE DICKENS CLATTER SNOWMAN SHADOWS SLUMBER
-    EBENEZER CRATCHIT FEZZIWIG WHOVILLE KERCHIEF SHUTTERS` },
+    EBENEZER CRATCHIT FEZZIWIG WHOVILLE KERCHIEF SHUTTERS`, notes: {
+    SOOT: 'It’s all over St Nicholas’s clothes.',
+    WHOS: 'They live in Whoville and like Christmas a lot.',
+    HEART: 'The Grinch’s was two sizes too small.',
+    MOUSE: 'Not stirring.',
+    JELLY: 'St Nicholas’s belly shakes like a bowl of it.',
+    STAVE: 'What Dickens called each chapter of A Christmas Carol.',
+    CRUTCH: 'Tiny Tim’s.',
+    CLATTER: 'What arose on the lawn.',
+    KERCHIEF: 'Mamma’s bedtime headgear.',
+    SHUTTERS: 'Torn open, in The Night Before Christmas.' } },
   { id: 'winter', name: 'Baby, It’s Cold Outside', hint: 'Winter weather & winter woollies', icon: '❄️', words: `
     SNOW COLD GALE SLED HAIL THAW
     IGLOO SCARF SKATE CHILL SLEET COCOA
@@ -79,7 +126,7 @@ CM_DATA.yuledle = [
       CLOG: 'Dutch children leave theirs out for Sinterklaas.',
       BOOK: 'Icelanders swap them on Christmas Eve and read through the night.',
       OSLO: 'Sends London a tree for Trafalgar Square every year.',
-      ROME: 'Where the Pope says Midnight Mass.',
+      ROME: 'The Pope’s Midnight Mass is in the country next door, which is inside it.',
       CAVA: 'What Spain pops at Christmas.',
       GLOGG: 'Nordic mulled wine, with almonds at the bottom.',
       GAVLE: 'The Swedish town whose giant straw goat keeps getting burnt down.',

@@ -8,7 +8,7 @@ REUNION|Family get-together concerning workers' group|Family get-together|RE (co
 BLOTCH|Stain: black Scottish water taking in end of carpet|Stain|B (black) + LOCH (Scottish water) around T (end of "carpet")|B+LO+T+CH
 PIPERS|Seed that hesitation sows initially for true love's eleven|true love's eleven|PIP (seed) + ER (hesitation) + S ("sows" initially)|PIP+ER+S
 SEAGULL|Main dupe is a notorious chip thief|notorious chip thief|SEA (main) + GULL (dupe)|SEA+GULL
-RECEIPT|Time to cook recipe: keep this in case of returns|keep this in case of returns|Anagram ("to cook") of T (time) + RECIPE|{TRECIPE>RECEIPT}
+RECEIPT|Cook recipe with time: keep this in case of returns|keep this in case of returns|Anagram ("cook") of RECIPE with T (time)|{TRECIPE>RECEIPT}
 GRINCH|Smile with church at one who stole Christmas|one who stole Christmas|GRIN (smile) + CH (church)|GRIN+CH
 @c02 Warm-up: Second-Class Post
 POSTAGE ##H#N#M THONG#B H#P#E#E E#POLAR T#E#I## APRICOT
@@ -199,7 +199,7 @@ NOUGAT|Refusal by university with gun: sweet!|sweet|NO (refusal) + U (university
 SELLOTAPE|Flog Old Testament to gorilla: it's needed for wrapping|needed for wrapping|SELL (flog) + OT (Old Testament) + APE (gorilla)|SELL+OT+APE
 SUBMERGED|Vessel combined underwater|underwater|SUB (vessel) + MERGED (combined)|SUB+MERGED
 SHRUG|Quiet carpet? I don't know|I don't know|SH (quiet) + RUG (carpet)|SH+RUG
-ICE|Diamonds are frozen|frozen|Double definition: "ice" is slang for diamonds|dd
+ICE|Diamonds: what keeps the prawns cold|what keeps the prawns cold|Double definition: "ice" is slang for diamonds, and it goes in the esky|dd
 TOPHAT|Monopoly token worn by Frosty|all of it|Double definition|dd
 IDLY|Lid loose at end of day, without much effort|without much effort|Anagram ("loose") of LID + Y (end of "day")|{LID>IDL}+Y
 KNIFING|If king's upset about new stabbing|stabbing|Anagram ("upset") of IF KING around ("about") N (new)|{IFKINGN>KNIFING}

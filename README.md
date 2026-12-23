@@ -17,7 +17,7 @@ Twelve festive puzzle games in the manner of The New York Times' games page, plu
 | 11 | Stocking Filler | The Crossword | eleven by eleven | 17 crosswords |
 | 12 | Boxing Day | Letter Boxed | twelve letters | 49 boxes |
 
-Finishing a puzzle in each game lights a bauble on the front-page tree. Timers are off unless you switch them on. The Winter / Summer switch on the front page swaps the snow for a beach. Visitors in Australian and New Zealand time zones start on summer; everyone else starts on winter, and the switch overrides either.
+Finishing a puzzle in each game lights a bauble on the front-page tree. Timers are off unless you switch them on; switched on part-way through a puzzle, the clock includes the time already spent. The Winter / Summer switch on the front page swaps the snow for a beach. Visitors in Australian and New Zealand time zones start on summer; everyone else starts on winter, and the switch overrides either.
 
 ## Putting it online
 

@@ -5,7 +5,7 @@ VIDEO|Home movie format, once
 SECRETSANTA|Office ritual with a $20 limit
 ENABLE|Make possible
 HENS|Day three's trio, from France
-TART|Bakewell or treacle, for example
+TART|Sharp, like cranberries
 TINSEL|Glittery stuff the cat eats
 PUBLICATION|The New Yorker, or this newspaper
 WITCH|Befana, or one from Halloween Town
@@ -18,12 +18,12 @@ DANCE|What nine ladies are doing
 SILENCE|What a house full of children lacks on December 25th
 CICADA|Noisy insect of an Australian summer
 ROBOT|Batteries-not-included toy
-SWING|"Jingle Bell ___" is a time for this and Rock
+SWING|Playground seat, or the music of Glenn Miller
 WISH|Blow out a candle, make a ___
 @q02 Sun Hats On
 #B#G#P#E#P# WEIRDO#MILK #N#O#L#U#U# HEAT#ASSUME #F#T#R###P# PILOT#CLAUS #C###T#U#D# BIKINI#LADY #A#N#P#L#I# WREN#SEEING #Y#S#Y#D#G#
 WEIRDO|Oddball
-MILK|It's left out with the cookies
+MILK|Left out for Santa, in houses where it isn't beer
 HEAT|Summer Christmas problem
 ASSUME|Take for granted
 PILOT|Santa, vocationally
@@ -35,7 +35,7 @@ SEEING|Catching sight of
 BENEFICIARY|One named in a will, or on a gift tag
 GROTTO|Department store cave where Santa sits
 POLAR|Kind of bear in the Coca-Cola ads
-EMUS|Big birds on the coat of arms with the kangaroo
+EMUS|Winners of a 1932 "war" against the Australian army
 PLUMPUDDING|Flaming dessert containing no plums
 LULLED|Sent to sleep with a Christmas carol
 TIPSY|Two sherries in
@@ -97,15 +97,15 @@ BIBLE|Source of the Nativity story
 BURNT|Like the bottom of the roast potatoes
 MISDIRECT|Send the wrong way, as a magician does the eye
 CAMELS|The wise men's transport
-MILK|What Santa washes the cookies down with
+MILK|What Santa washes the mince pie down with
 CREAM|Whipped topping
 NORTHPOLE|Santa's postal address
 SNOOZE|Alarm clock button, unused on Christmas morning
 TOWER|Nakatomi Plaza, for one
 MERRY|"___ Christmas!"
 CRIB|"Away in a manger, no ___ for a bed"
-@q06 Oh What a Knight
-#P#P###C#H# SALLY#MAYOR #S#A#T#N#P# #TOYSOLDIER #R###Y#L### MYRRH#TEMPT ###I#T###U# MEMBERSHIP# #M#B#Y#A#P# TUTOR#ANGEL #S#N###S#T#
+@q06 Standing to Attention
+#P#P###C#H# SALLY#MAYOR #S#A#N#N#P# #TOYSOLDIER #R###G#L### MYRRH#TEMPT ###I#T###U# MEMBERSHIP# #M#B#Y#A#P# TUTOR#ANGEL #S#N###S#T#
 SALLY|Rag doll who loves Jack Skellington
 MAYOR|Two-faced official in Halloween Town
 TOYSOLDIER|Wooden enemy of the Mouse King
@@ -114,11 +114,11 @@ TEMPT|Lure, as a second mince pie might
 MEMBERSHIP|Gym gift that lapses by February
 TUTOR|Private teacher
 ANGEL|Clarence, trying to earn his wings
-PASTRY|Mince pie casing
+PASTRY|Filo or puff
 PLAY|Nativity performance
 CANDLE|Its wax ends up on the tablecloth
 HOPE|First candle of Advent
-TOY|Elf-made item
+NOG|Egg ___
 RIBBON|You curl it with scissors
 PUPPET|Kermit, for one
 TRY|"Do or do not. There is no ___"
@@ -162,15 +162,15 @@ HUSKY|Dog that pulls a sled
 ALLOCATING|Dividing up, as seats at the kids' table
 MARLEY|Scrooge's late partner, dead as a doornail
 LEEKS|Vegetables for a creamy bake
-DROWN|Cover completely in gravy
+DROWN|Smother, as chips in gravy
 DOVE|Turtle ___
 @q09 Red-Nosed
 ROBIN#BIRDS E###U#R#O#U SHY#TEENAGE E#E#S#A#S#T NOSE#STATE# T#T#A#H#B#G #REINS#DEER D#R#T#T#E#I RUDOLPH#FUN U#A#E#A###C MAYOR#WITCH
-ROBIN|Bird on half the cards on the mantelpiece
+ROBIN|Red-breasted bird on half the cards
 BIRDS|Four were calling
 SHY|Bashful
 TEENAGE|Like a grandchild on their phone all through lunch
-NOSE|Rudolph's headlight
+NOSE|Carrot, on a snowman
 STATE|New York or New South Wales
 REINS|Sleigh-steering straps
 DEER|Dasher, Dancer and company
@@ -201,7 +201,7 @@ CREAM|It's poured over the pudding
 RAINBOW|Arc after a shower
 ICE|Rink surface
 YONDER|"___ peasant, who is he?"
-ANNA|She sings to a snowman through a keyhole
+ANNA|She sings to her sister through a keyhole
 HERD|Group of reindeer
 INDIGESTION|The price of a second helping
 OVEN|Turkey's destination
@@ -214,7 +214,7 @@ ABLE|Willing's partner
 BETA|Greek B
 @q11 Lights, Camera
 ELFIN#OCEAN T###O#L#P#O ENCOURAGING R###G#F#S## NORMAL#GOAT A#E#T#B#D#R LOAF#CINEMA ##L#T#K###N FAIRYLIGHTS I#S#P#N###I GEESE#IDIOT
-ELFIN|Small, with pointy ears
+ELFIN|Small and pointy-eared, like Santa's staff
 OCEAN|Pacific or Atlantic
 ENCOURAGING|Giving support to
 NORMAL|Ordinary, unlike Halloween Town
@@ -223,7 +223,7 @@ LOAF|Stollen, by shape
 CINEMA|Place to see "Home Alone" again
 FAIRYLIGHTS|One bulb goes and they all go
 GEESE|Honking birds
-IDIOT|Fool
+IDIOT|Fool; Dostoevsky wrote about one
 ETERNAL|Like the flame, or an argument over charades
 NOUGAT|Chewy sweet with almonds in it
 OLAF|Snowman with a carrot nose
@@ -273,10 +273,10 @@ HORN|Unicorn's feature
 CAROLS|Songs for singing on doorsteps
 ELEVEN|Football team's number
 EVES|Christmas and New Year's
-PIPE|What eleven are doing, in brief
+PIPE|St Nicholas held the stump of one tight in his teeth
 @q14 Quiet Please
 SOBER#TONES E###E#A#E#I COY#MARITAL R###A#T#W#E ENSURE#WORN T#E#K#P#R#T SWAN#BROKEN A#G#T#A###I NAUGHTY#MUG T#L#A#E###H ALLOW#ROBOT
-SOBER|Like the designated sleigh driver
+SOBER|Not drunk, like the designated sleigh driver
 TONES|Shades of colour
 COY|Affectedly shy
 MARITAL|Like the bliss of Mr and Mrs Claus
@@ -287,13 +287,13 @@ BROKEN|Needing glue
 NAUGHTY|Coal-worthy
 MUG|"World's Best Dad" item
 ALLOW|Permit
-ROBOT|Metal toy
+ROBOT|Mechanical man
 SECRETSANTA|Anonymous gift giver
 REMARK|Passing comment
 TART|Jam-filled pastry
-NETWORK|Work the room at the office party
+NETWORK|Schmooze at the office party
 SILENTNIGHT|Carol first sung in Austria in 1818
-SEAGULL|Chip thief
+SEAGULL|Uninvited guest at a beach barbecue
 PRAYER|Grace, for one
 THAW|Snowman's end
 @q15 Bright Sparks
@@ -303,7 +303,7 @@ LUSTRE|Shine "of midday to objects below", in the poem
 MELT|Turn from snowman to puddle
 COYOTE|Wile E., for one
 CELEBRATION|Party
-ITALIC|Like this type
+ITALIC|Sloping, like a film title in print
 ITCH|What a woolly jumper makes you do
 ENIGMA|Puzzle, or Elgar's variations
 LAMB|Mary had a little one, and so did the shepherds
