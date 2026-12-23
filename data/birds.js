@@ -219,5 +219,10 @@ CM_DATA.birds = [
     { n: 'In the biscuit tin', w: ['GINGERNUT','SHORTBREAD','CUSTARD CREAM','JAMMIE DODGER'] },
     { n: 'Work the room', w: ['HOBNOB','SCHMOOZE','MINGLE','NETWORK'] },
     { n: '___ system', w: ['DIGESTIVE','NERVOUS','SOLAR','IMMUNE'] },
-    { n: '___nut', w: ['CHEST','DOUGH','COCO','BUTTER'] } ] }
+    { n: '___nut', w: ['CHEST','DOUGH','COCO','BUTTER'] } ] },
+  { id: 'b45', g: [
+    { n: 'In Paul Kelly’s gravy', w: ['FLOUR','SALT','RED WINE','TOMATO SAUCE'] },
+    { n: 'Breeds of cattle', w: ['ANGUS','HEREFORD','JERSEY','FRIESIAN'] },
+    { n: 'Famous Kellys', w: ['NED','GENE','GRACE','PAUL'] },
+    { n: 'Names in “How to Make Gravy”', w: ['JOE','RITA','STELLA','ROGER'] } ] }
 ];

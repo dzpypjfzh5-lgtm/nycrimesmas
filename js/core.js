@@ -222,7 +222,7 @@
   const doneOf = def => def.doneCount ? def.doneCount(gameSave(def.id)) : Object.keys(gameSave(def.id).done).length;
   function countdown() {
     const now = new Date(), y = now.getFullYear(), day = new Date(y, now.getMonth(), now.getDate()), m = now.getMonth(), d = now.getDate();
-    if (m === 11 && d === 25) return 'Merry Crimesmas!'; if (m === 11 && d === 26) return 'Happy Boxing Day';
+    if (m === 11 && d === 21) return 'Gravy Day: 4 sleeps to go'; if (m === 11 && d === 25) return 'Merry Crimesmas!'; if (m === 11 && d === 26) return 'Happy Boxing Day';
     if (m === 11 && d === 31) return 'New Year’s Eve edition'; if (m === 11 && d > 26) return 'The bit where nobody knows what day it is'; if (m === 0 && d <= 6) return 'Day ' + (d + 7) + ' of Christmas';
     const n = Math.round((new Date(y, 11, 25) - day) / 864e5); return n === 1 ? 'One more sleep' : n + ' sleeps to go';
   }
@@ -236,6 +236,10 @@
     const surf = '<circle cx="330" cy="40" r="20" fill="#f4b731"/><path d="M-400 96h1200v44H-400z" fill="var(--sea)"/><path d="M-400 112q20-7 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="#fff" stroke-width="2.500" fill="none" opacity=".6"/><path d="M-400 132q100 12 200 4t200 2q100-16 200-4t200-6q100-8 200 4t200-2v42H-400z" fill="var(--sand)"/><g transform="translate(66 92) rotate(12)"><path d="M0-34C9-20 9 24 0 44-9 24-9-20 0-34z" fill="#c4213a"/><path d="M0-34V44" stroke="#fff" stroke-width="2"/></g><g transform="translate(300 128)"><path d="M0 12 22-14" stroke="#7a5a35" stroke-width="3"/><path d="M-6-4C2-24 28-28 42-12z" fill="#fff"/><path d="M8-17-6-4l16-4zM24-20l-4 10 22-2C38-17 32-20 24-20z" fill="#1f8fa6"/></g>';
     return '<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMax meet" role="img" aria-label="' + (all ? 'A fully decorated tree' : 'A tree with ' + played.filter(Boolean).length + ' of 12 baubles lit') + '">' + (south ? surf : north) + tree + balls + star + '</svg>';
   }
+  // One tap on the front page swaps snow for sand. Same setting as the one in Settings.
+  function seasonSwitch() {
+    return el('div.seg.season', { role: 'group', 'aria-label': 'Winter or summer Christmas' }, [['north', 'Winter'], ['south', 'Summer']].map(o => el('button', { text: o[1], 'aria-pressed': String(settings.season === o[0]), onclick: () => { settings.season = o[0]; saveSettings(); hub(true); const b = main().querySelector('.season [aria-pressed=true]'); if (b) b.focus({ preventScroll: true }); } })));
+  }
   function hub(quiet) {
     if (!quiet) { ++routeToken; unmount(); } document.title = 'The NY Crimesmas'; document.body.dataset.view = 'hub';
     const y = scrollY, done = CM.games.reduce((n, g) => n + doneOf(g), 0), total = CM.games.reduce((n, g) => n + totalOf(g), 0);
@@ -245,7 +249,7 @@
     main().innerHTML = '';
     main().append(el('div.hub', {},
       el('header.mast', {}, el('div.ears', {}, el('span', { text: '“All the puns that fit to print”' }), iconBtn(CMI.gear, 'Settings', showSettings)), el('h1', { text: 'The NY Crimesmas' }), el('div.dateline', {}, el('span', { text: date }), el('b', { text: countdown() }))),
-      el('div.scene', { html: scene() }),
+      el('div.scene', {}, el('div.view', { html: scene() }), seasonSwitch()),
       el('div.lede', {}, el('div', {}, el('h2', { text: 'The twelve games of Crimesmas' }), el('p', { text: lit === 12 ? 'Every bauble lit. ' + done + ' of ' + total + ' puzzles finished.' : lit ? 'Finish a puzzle in each game to light the tree: ' + lit + ' of 12 so far, ' + done + ' of ' + total + ' puzzles done.' : total + ' puzzles, no adverts, no clock unless you want one. Finish one in each game to light the tree.' })),
         el('div.row-btns', {}, lastDef ? el('a.btn', { href: '#/' + lastDef.id, text: 'Back to ' + lastDef.name }) : null, el('button.btn.ghost', { onclick: surprise, text: 'Surprise me' }))),
       el('nav.shelf', { 'aria-label': 'Games' }, CM.games.map(g => { const n = doneOf(g), t = totalOf(g); return el('a.card', { href: '#/' + g.id, style: '--accent:' + g.color, 'aria-label': g.name + ', ' + g.tag + ', ' + n + ' of ' + t + ' finished' }, el('div.art', { html: CMI.game(g.id) }, el('span.day', {}, el('b', { text: String(g.day) }))), el('div.txt', {}, el('h3', { text: g.name }), el('p', { text: g.tag }), el('div.prog', {}, el('i', { style: 'width:' + (t ? Math.min(100, Math.round(n / t * 100)) : 0) + '%' })), el('small', { text: n ? n + ' of ' + t : t + ' to unwrap' }))); })),

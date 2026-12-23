@@ -418,3 +418,15 @@ ALTO|Part for a lower female voice
 TOY|Yo-yo or teddy
 LAIN|Slept in until noon on Boxing Day, having ___ awake
 SKI|What to do at Thredbo, but not in December
+@m36
+##BET GRAVY OUTER ALONE TEN##
+BET|Flutter on the Boxing Day races
+GRAVY|What Paul Kelly told us how to make
+OUTER|The cheap side of the ground, at the footy
+ALONE|"Home ___"
+TEN|Lords a-leaping, numerically
+BATON|Conductor's stick
+EVEN|Like 2, 4, 6 and 8
+TYRE|A spare one appears by Boxing Day
+GOAT|Giant straw animal of Gävle, Sweden
+RULE|"No phones at the table", for example

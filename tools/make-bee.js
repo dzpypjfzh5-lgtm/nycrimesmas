@@ -78,6 +78,7 @@ tobogganed|Went downhill fast
 delivery|Overnight, worldwide
 antlered|Like Dasher and Dancer
 hibernate|What bears do instead of Christmas
+flavour|What tomato sauce adds to Paul Kelly's gravy
 `.trim().split('\n').map(l => l.split('|'));
 
 const out = [], skipped = [];

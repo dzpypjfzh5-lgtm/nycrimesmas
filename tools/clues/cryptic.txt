@@ -252,3 +252,13 @@ TOFFEE|Rotten, stuck in golfer's peg: sticky stuff|sticky stuff|OFF (rotten) ins
 PRAWN|Quiet, uncooked, new item for the barbie|item for the barbie|P (quiet) + RAW (uncooked) + N (new)|P+RAW+N
 ANGEL|Glean unusual topper for the tree|topper for the tree|Anagram ("unusual") of GLEAN|{GLEAN>ANGEL}
 SARI|Indian wrap from South Africa and Rhode Island|Indian wrap|SA (South Africa) + RI (Rhode Island)|SA+RI
+@c16 Small Serve: Gravy Day
+S#GRAVY O#A#N## CURRANT K#L#T#O SEAFOOD ##N#M#A BUDDY#Y
+GRAVY|Endlessly serious year for Paul Kelly's recipe|Paul Kelly's recipe|GRAVE (serious) without its last letter + Y (year)|GRAV+Y
+CURRANT|Scoundrel's outburst yields pudding fruit|pudding fruit|CUR (scoundrel) + RANT (outburst)|CUR+RANT
+SEAFOOD|Main fare? Prawns, say|Prawns, say|SEA (main) + FOOD (fare)|SEA+FOOD
+BUDDY|Shoot day missing a friend|friend|BUD (shoot) + DAY "missing A"|BUD+DY
+SOCKS|Hits Dad's usual Christmas present|Dad's usual Christmas present|Double definition: thumps, and what Dad always gets|dd
+GARLAND|Judy's festive decoration|festive decoration|Double definition: Judy the singer, and a string of tinsel|dd
+ANATOMY|A defence alliance and my study of body parts|study of body parts|A + NATO (defence alliance) + MY|A+NATO+MY
+TODAY|Father stuck in toy at present|at present|DA (father) inside TOY|TO+DA+Y

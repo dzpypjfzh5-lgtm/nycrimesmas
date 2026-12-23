@@ -7,17 +7,17 @@ Twelve festive puzzle games in the manner of The New York Times' games page, plu
 | 1 | Yuledle | Wordle | one word to guess | 360 words, 4 to 8 letters, 12 categories |
 | 2 | Jumper Match | Tiles | pairs | 24 jumpers |
 | 3 | Snowed In | Snood | three of a kind | 48 levels and an endless mode |
-| 4 | Four Calling Birds | Connections | groups of four | 44 boards |
-| 5 | Mince Pie Mini | The Mini | five by five | 35 crosswords |
+| 4 | Four Calling Birds | Connections | groups of four | 45 boards |
+| 5 | Mince Pie Mini | The Mini | five by five | 36 crosswords |
 | 6 | Pudding Pips | Pips | six pips on a half | 45 boards |
-| 7 | Jingle Bee | Spelling Bee | seven letters | 43 hives |
-| 8 | Tinsel | Strands | eight rows | 40 grids |
+| 7 | Jingle Bee | Spelling Bee | seven letters | 44 hives |
+| 8 | Tinsel | Strands | eight rows | 41 grids |
 | 9 | Sleighdoku | Sudoku | nine by nine | 60 grids |
-| 10 | Cryptmas | cryptic crossword | ten out of ten for difficulty | 15 crosswords, every clue explained |
-| 11 | Stocking Filler | The Crossword | eleven by eleven | 16 crosswords |
+| 10 | Cryptmas | cryptic crossword | ten out of ten for difficulty | 16 crosswords, every clue explained |
+| 11 | Stocking Filler | The Crossword | eleven by eleven | 17 crosswords |
 | 12 | Boxing Day | Letter Boxed | twelve letters | 49 boxes |
 
-Finishing a puzzle in each game lights a bauble on the front-page tree. Timers are off unless you switch them on. Settings has a summer Christmas for the southern hemisphere.
+Finishing a puzzle in each game lights a bauble on the front-page tree. Timers are off unless you switch them on. The Winter / Summer switch on the front page swaps the snow for a beach.
 
 ## Putting it online
 

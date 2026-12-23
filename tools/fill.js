@@ -53,10 +53,12 @@ function maskFor(mode) {
     return m;
   }
 }
-function fill(mask, n, idx, used, budget) {
+function fill(mask, n, idx, used, budget, force) {
   const sl = slots(mask, n, n), cellSlots = {}; sl.forEach((s, i) => s.c.forEach(c => (cellSlots[c] || (cellSlots[c] = [])).push(i)));
   const grid = Array(n * n).fill('.'), val = Array(sl.length).fill(null); let steps = 0;
   const pat = s => s.c.map(c => grid[c]).join('');
+  // Words the setter insists on go in first, each in a random slot that suits it.
+  for (const w of force || []) { const i = shuffle([...sl.keys()]).find(i => !val[i] && sl[i].c.length === w.length && sl[i].c.every((c, k) => grid[c] === '.' || grid[c] === w[k])); if (i === undefined) return null; sl[i].c.forEach((c, k) => { grid[c] = w[k]; }); val[i] = w; }
   function rec(left) {
     if (!left) return true; if (++steps > budget) return false;
     let bi = -1, bm = null;
@@ -71,17 +73,17 @@ function fill(mask, n, idx, used, budget) {
     }
     return false;
   }
-  return rec(sl.length) ? { grid, words: val, sl } : null;
+  return rec(sl.length - (force || []).length) ? { grid, words: val, sl } : null;
 }
 function run(mode, count, s, opts = {}) {
   seed = s; const n = mode === 'mini' ? 5 : mode === 'taster' ? 7 : 11;
-  const idx = new Index(lists(mode === 'mini' ? 35 : 35, opts.bad)); const used = new Set(opts.used || []), out = [];
+  const by = lists(35, opts.bad); (opts.like || []).concat(opts.force || []).forEach(w => (by[w.length] || (by[w.length] = new Map())).set(w, 30)); const idx = new Index(by); const used = new Set(opts.used || []), out = [];
   const end = Date.now() + (opts.ms || 40000);
   while (out.length < count && Date.now() < end) {
     let best = null; const t0 = Date.now(), slice = (opts.ms || 40000) / count;
     while (Date.now() - t0 < slice * 0.95) {
-      const m = maskFor(mode); const f = fill(m, n, idx, used, mode === 'mini' ? 300 : 500); if (!f) continue;
-      const th = f.words.filter(w => themeSet.has(w)), score = th.length / f.words.length + (mode === 'mini' ? th.length * 0.05 : 0) - f.words.filter(w => /S$/.test(w) && !themeSet.has(w)).length * 0.04 - f.words.filter(w => !themeSet.has(w) && !PLAIN.has(w.toLowerCase())).length * 0.06;
+      const m = maskFor(mode); const f = fill(m, n, idx, used, mode === 'mini' ? 300 : 500, opts.force); if (!f) continue;
+      const liked = f.words.filter(w => (opts.like || []).includes(w)).length, th = f.words.filter(w => themeSet.has(w)), score = th.length / f.words.length + liked * .2 + (mode === 'mini' ? th.length * 0.05 : 0) - f.words.filter(w => /S$/.test(w) && !themeSet.has(w)).length * 0.04 - f.words.filter(w => !themeSet.has(w) && !PLAIN.has(w.toLowerCase())).length * 0.06;
       if (!best || score > best.score) best = { ...f, m, score, th: th.length };
     }
     if (!best) continue;

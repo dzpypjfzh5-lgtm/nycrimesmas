@@ -338,3 +338,27 @@ TOAST|"Cheers!", or breakfast
 NAPKIN|Square of linen beside the plate
 SCAN|What the self-checkout wants you to do
 ALTO|Low choir voice
+@q17 Dear Dan
+ANGUS#STALL I#R#P#O#L#U REARRANGING ##V#O#G#B#G LAYOUT#RITA O###T#N###G BOTH#TOFFEE S#I#S#I#A## TOMATOSAUCE E#E#I#E#N#L RARER#SCARF
+ANGUS|Beef cattle, or a kid in Paul Kelly's classic
+STALL|Spot at a Christmas market, or in a stable
+REARRANGING|Shuffling, as with the seating plan
+LAYOUT|How a newspaper page is arranged
+RITA|Who Joe misses most, in Paul Kelly's Christmas classic
+BOTH|The two of them
+TOFFEE|Sweet that takes your fillings with it
+TOMATOSAUCE|The Paul Kelly recipe's sweet surprise
+RARER|Harder to find, like batteries on December 25th
+SCARF|Snowman's neckwear
+AIR|It has left the inflatable Santa by morning
+GRAVY|What Joe tells his brother Dan how to make
+SPROUT|Small green vegetable that divides the table
+SONG|What Paul Kelly turned a recipe into
+ALIBI|"I was at the North Pole all night, officer", say
+LUGGAGE|What flies to Perth when you fly to Brisbane
+LOBSTER|Crustacean for a flash Christmas lunch
+NOISES|"___ Off", the backstage farce
+TIMER|Kitchen gadget that saves the potatoes
+FAUNA|Bilbies and bandicoots, collectively
+STIR|Use the spoon; or prison, where Joe is writing from
+ELF|Buddy, Hermey or Legolas

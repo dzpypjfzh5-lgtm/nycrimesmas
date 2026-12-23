@@ -55,8 +55,12 @@ svg{display:block}
 .mast h1{font:400 clamp(2.9rem,14.2vw,6rem)/.95 var(--black);letter-spacing:.005em;white-space:nowrap}
 .dateline{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);margin-top:.55rem;padding:.35rem .1rem;font-size:.78rem}
 .dateline b{color:var(--berry);font-weight:700;text-align:right}
-.scene{margin:.9rem 0 0;border-radius:14px;overflow:hidden;background:var(--sky)}
+.scene{position:relative;margin:.9rem 0 0;border-radius:14px;overflow:hidden;background:var(--sky)}
 .scene svg{width:100%;height:clamp(140px,38vw,250px);overflow:visible}
+.scene .season{position:absolute;left:8px;top:8px;padding:2px}
+.scene .season button{min-height:44px;padding:0 .6rem;font-size:.82rem}
+:root[data-theme=dark] .scene .season button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media (max-width:359px){.scene .season{left:4px;top:4px}.scene .season button{padding:0 .4rem;font-size:.74rem}}
 .lede{padding:1.1rem 0 1.2rem;display:grid;gap:.2rem}
 .lede h2{font:700 1.5rem/1.15 var(--slab)}
 .lede p{color:var(--ink-2);margin-top:.3rem;max-width:56ch}

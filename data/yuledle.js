@@ -13,7 +13,7 @@ CM_DATA.yuledle = [
     GRAVY ROAST CREAM SPICE GOOSE FUDGE
     TURKEY EGGNOG SPROUT TRIFLE BRANDY NUTMEG
     PUDDING PARSNIP CUSTARD STILTON STOLLEN SATSUMA
-    CHESTNUT STUFFING MARZIPAN CINNAMON POTATOES LEFTOVER` },
+    CHESTNUT STUFFING MARZIPAN CINNAMON POTATOES LEFTOVER`, notes: { GRAVY: 'Flour, salt, a little red wine and a dollop of tomato sauce, if you’re Paul Kelly. Gravy Day is 21 December.' } },
   { id: 'oz', name: 'Dashing Through the Surf', hint: 'Christmas Down Under', icon: '🏖️', words: `
     SURF SAND ESKY POOL HEAT TOGS
     BEACH PRAWN MANGO THONG BONDI KOALA

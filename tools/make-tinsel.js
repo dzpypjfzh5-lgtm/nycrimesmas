@@ -51,6 +51,7 @@ Eight nights|HANUKKAH|MENORAH LATKES DREIDEL GELT CANDLES EIGHT MACCABEES DOUGHN
 Pucker up|MISTLETOE|KISS SMOOCH DOORWAY BERRIES DRUID ROMANCE PECK BLUSH CHEEK LIPS
 Wake me in spring|HIBERNATE|BEAR DORMOUSE HEDGEHOG BATS SNAIL TORTOISE SQUIRREL BURROW BADGER
 Bird watching|AVIARY|ROBIN TURKEY GOOSE PARTRIDGE DOVES SWANS PENGUIN SNOWYOWL WREN
+Joe’s letter to Dan|HOW TO MAKE GRAVY|FLOUR SALT WINE TOMATO ANGUS FRANK DOLLY
 `.trim().split('\n').map(l => { const [clue, span, pool] = l.split('|'); return { clue, span, pool: pool.split(' ') }; });
 
 const crosses = (a, b, has) => { // would diagonal a-b cross an existing diagonal?

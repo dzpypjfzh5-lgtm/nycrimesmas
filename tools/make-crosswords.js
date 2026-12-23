@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const { slots, themeSet } = require('./fill');
-const ENUM = { INLAWS: '2-4', HOHO: '2,2', YOYO: '2-2', KRISKRINGLE: '4,7', TINYTIM: '4,3', LARRIKINISM: '11' };
+const ENUM = { INLAWS: '2-4', HOHO: '2,2', YOYO: '2-2', KRISKRINGLE: '4,7', TINYTIM: '4,3', LARRIKINISM: '11', TOMATOSAUCE: '6,5' };
 let bad = 0; const fail = m => { bad++; console.log('ERROR ' + m); };
 const sorted = s => [...s].sort().join('');
 const letters = s => s.toUpperCase().replace(/[^A-Z]/g, '');
