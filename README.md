@@ -4,7 +4,7 @@ Twelve festive puzzle games in the manner of The New York Times' games page, plu
 
 | No. | Game | After | Why that number | Puzzles |
 |---|---|---|---|---|
-| 1 | Yuledle | Wordle | one word to guess | 360 words, 4 to 8 letters, 12 categories |
+| 1 | Yuledle | Wordle | one word to guess | 360 words, 12 categories, five letters unless you choose 4 to 8 |
 | 2 | Jumper Match | Tiles | pairs | 40 jumpers: ten patterns in four sizes |
 | 3 | Snowed In | Snood | three of a kind | 48 levels and an endless mode. In summer it's Beached As |
 | 4 | Four Calling Birds | Connections | groups of four | 45 boards |

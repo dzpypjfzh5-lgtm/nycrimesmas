@@ -157,7 +157,8 @@
   }
   function pickLevel(def, want) {
     const L = levelsOf(def), s = gameSave(def.id), find = id => L.find(l => l.id === id);
-    return (want && find(want)) || (s.last && find(s.last) && !s.done[s.last] && find(s.last)) || nextLevel(def, s.last);
+    const last = !s.done[s.last] && find(s.last);
+    return (want && find(want)) || (last && !(def.skip && def.skip(last, s)) && last) || nextLevel(def, s.last);
   }
 
   async function openGame(def, want) {

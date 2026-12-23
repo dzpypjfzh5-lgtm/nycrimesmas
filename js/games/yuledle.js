@@ -4,15 +4,18 @@
   const { el } = CM, LENS = [4, 5, 6, 7, 8], tries = n => n <= 5 ? 6 : n <= 7 ? 7 : 8;
   const cats = () => CM_DATA.yuledle; let list = null;
   function levels() { if (!list) { list = []; cats().forEach(c => c.words.trim().split(/\s+/).forEach((w, i) => list.push({ id: c.id + '-' + i, cat: c, w, n: i + 1, name: c.name + ' · ' + w.length }))); } return list; }
-  const len = () => { const v = +CM.store.get('yuledleLen', 0); return LENS.includes(v) ? v : 0; };
-  // A random word not yet found: same category if possible, honouring the pinned length, avoiding words just missed.
+  const len = () => { const v = +CM.store.get('yuledleLen', 5); return LENS.includes(v) ? v : 0; }; // five unless changed; 0 is any
+  // A random word not yet found: the chosen length first, then the same category, avoiding words just missed.
+  // Only a category picked by hand (catId) comes before the length.
   function next(after, catId) {
     const L = levels(), s = CM.gameSave('yuledle'), cur = L.find(l => l.id === after), cat = catId || (cur ? cur.cat.id : 'trad'), n = len();
     const open = L.filter(l => l.id !== after && !s.done[l.id]);
-    const tiers = [l => l.cat.id === cat && (!n || l.w.length === n) && !s.state[l.id], l => l.cat.id === cat && (!n || l.w.length === n), l => l.cat.id === cat, () => true];
+    const fits = l => !n || l.w.length === n, here = l => l.cat.id === cat, fresh = l => !s.state[l.id];
+    const tiers = [l => here(l) && fits(l) && fresh(l), l => here(l) && fits(l), l => n && !catId && fits(l) && fresh(l), l => n && !catId && fits(l), l => here(l) && fresh(l), here, () => true];
     let pool = []; for (const t of tiers) { pool = open.filter(t); if (pool.length) break; }
-    if (!pool.length) pool = L.filter(l => l.id !== after && (!catId || l.cat.id === catId));
+    if (!pool.length) pool = L.filter(l => l.id !== after && fits(l) && (!catId || l.cat.id === catId));
     const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (!fits(pick)) CM.toast('You’ve found every ' + n + '-letter word' + (catId ? ' in this category' : ''));
     if (s.state[pick.id] && s.state[pick.id].over) CM.putSave('yuledle', x => { delete x.state[pick.id]; });
     return pick;
   }
@@ -25,7 +28,8 @@
 
   CM.register({
     id: 'yuledle', day: 1, name: 'Yuledle', nyt: 'Wordle', reason: 'word to guess', tag: 'One festive word, a handful of guesses', color: '#1d6b4a', print: ['holly', 'gum'], unit: 'Word', files: ['data/yuledle.js'], total: CM_DATA.counts.yuledle, levels, next,
-    help: '<p>Guess the hidden word. After each guess the tiles change colour.</p><ul><li><b>Green</b>: right letter, right place.</li><li><b>Gold</b>: in the word, but somewhere else.</li><li><b>Grey</b>: not in the word.</li></ul><p>Words run from four to eight letters. You get six guesses at four or five letters, seven at six or seven, and eight at eight.</p><p>Every word belongs to a category, shown at the top. Tap it to change category or fix the word length. Any guess of the right length is accepted, so there’s no arguing with a dictionary. The bulb gives you one letter, once per word.</p>',
+    skip: (l, s) => !s.state[l.id] && !!len() && l.w.length !== len(), // an unstarted word of the wrong length isn't worth going back to
+    help: '<p>Guess the hidden word. After each guess the tiles change colour.</p><ul><li><b>Green</b>: right letter, right place.</li><li><b>Gold</b>: in the word, but somewhere else.</li><li><b>Grey</b>: not in the word.</li></ul><p>Words have five letters unless you choose another length, from four to eight. You get six guesses at four or five letters, seven at six or seven, and eight at eight.</p><p>Every word belongs to a category, shown at the top. Tap it to change the category or the word length. Any guess of the right length is accepted, so there’s no arguing with a dictionary. The bulb gives you one letter, once per word.</p>',
     openLevels(level) {
       const s = CM.gameSave('yuledle'), body = el('div');
       const draw = () => {
