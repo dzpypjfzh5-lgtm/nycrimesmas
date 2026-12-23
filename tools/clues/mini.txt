@@ -371,14 +371,14 @@ WEED|Unwelcome garden guest
 STAR|Bethlehem's landmark
 HOHO|Two-thirds of a Santa laugh
 @m32
-JOG## EVES# TENOR #NUDE ##SAD
-JOG|New Year's resolution that lasts a week
-EVES|December 24th and 31st
+BEG## IDES# TENOR #NUDE ##SAD
+BEG|What the dog does all through Christmas lunch
+IDES|Bad day in March for Caesar
 TENOR|Pavarotti's voice
 NUDE|Like a tree before decorating
 SAD|Like Charlie Brown's tree
-JET|Santa's rival for airspace
-OVEN|"Preheat the ___"
+BIT|Small piece
+EDEN|Garden with a no-fruit rule
 GENUS|Rangifer, for reindeer
 SODA|Scotch's partner
 RED|Holly berry hue
