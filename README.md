@@ -23,7 +23,9 @@ Snowed In and Jumper Match give up to three stars for finishing in fewer shots o
 
 ## Putting it online
 
-It's a static site with no build step. In the repository's **Settings → Pages**, choose **Deploy from a branch**, pick the branch and `/ (root)`, and save. It also runs by opening `index.html` directly. Once visited, it works offline and can be added to a phone's home screen.
+The site is at **https://dzpypjfzh5-lgtm.github.io/nycrimesmas/**, and that address is on printed QR codes. It's made from the GitHub account name and the repository name, so don't rename either, delete the repository or make it private. Branches don't affect it.
+
+It's a static site with no build step, published from `main`: in **Settings → Pages**, the source is **Deploy from a branch**, `main`, `/ (root)`. Anything pushed to `main` goes live, usually within a few minutes, so run the tests first. It also runs by opening `index.html` directly. Once visited, it works offline and can be added to a phone's home screen.
 
 ## Changing things
 
