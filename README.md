@@ -39,6 +39,7 @@ tools/                the scripts that made the puzzles
 tests/                checks
 ```
 
+- **Accepted words** (Boxing Day, Tinsel hints, Jingle Bee bonuses): add or block words in `tools/words.js`, then run `node tools/refresh-words.js --write`. It leaves the puzzles themselves alone.
 - **Yuledle and Four Calling Birds** are written by hand: edit `data/yuledle.js` or `data/birds.js`.
 - **Crosswords**: edit `tools/clues/*.txt`, then `node tools/make-crosswords.js`. It numbers the grids and checks the cryptic wordplay adds up.
 - **Snowed In**: draw levels in `tools/make-snood.js`. `--press` then sets each level's pressure and star targets using the pretend player in `tools/snood-player.js`. The summer level names are in `js/games/snowed.js`, in the same order.

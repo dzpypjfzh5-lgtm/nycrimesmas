@@ -304,7 +304,7 @@ CANOE|Boat with a paddle
 OMEN|Sign of things to come
 IRON|It fell down the laundry chute onto Marv
 MAMA|Papa's partner, in her kerchief
-COP|John McClane, for one
+COP|Officer who might pull over a speeding sleigh
 TEE|Golfer's peg
 MARE|Female horse
 PIT|What's inside a cherry

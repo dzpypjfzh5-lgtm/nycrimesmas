@@ -78,7 +78,7 @@
         edge(-.42 * u, 'rgba(255,255,255,.75)'); edge(-.22 * u, '#d9b978'); edge(.02 * u, '#f0d8a2');
       }
       // Shots so far against the number that still earns the stars shown.
-      function goalLine() { const n = Math.max(1, starsFor(L, S.shots || 1)), cap = n > 1 ? L.p[3 - n] : 0; return '<span class="sn-goal" aria-label="' + S.shots + ' shots fired. ' + (cap ? 'Clear it within ' + cap + ' for ' + n + ' stars.' : 'One star for clearing it.') + '"><b>' + S.shots + '</b> ' + (cap ? 'of ' + cap : S.shots === 1 ? 'shot' : 'shots') + CM.stars(n) + '</span>'; }
+      function goalLine() { const n = Math.max(1, starsFor(L, S.shots || 1)), cap = n > 1 ? L.p[3 - n] : 0; return '<span class="sn-goal" aria-label="' + S.shots + ' shots fired. ' + (cap ? 'Clear it within ' + cap + ' for ' + n + ' stars.' : 'One star for clearing it.') + '"><b>' + S.shots + '</b> ' + (cap ? 'of ' + cap + '<span class="sn-for"> for</span>' : S.shots === 1 ? 'shot' : 'shots') + CM.stars(n) + '</span>'; }
       function head() {
         const n = G.count(S), notches = Array.from({ length: S.max }, (_, i) => '<i class="' + (i < S.meter ? 'on' : '') + '"></i>').join('');
         hud.innerHTML = '<div class="sn-meter' + (S.meter >= S.max - 2 ? ' hot' : '') + '" role="img" aria-label="' + say().meter + ' meter ' + S.meter + ' of ' + S.max + '"><small>' + say().meter + '</small><span>' + notches + '</span></div><div class="sn-nums">' + (S.endless ? '<span><b>' + S.score.toLocaleString() + '</b> points</span>' : goalLine() + '<span><b>' + n + '</b> left</span>') + '</div>';
@@ -102,8 +102,10 @@
         if (o.lowered) { slide = 1; if (o.over !== 'lost') CM.toast(S.endless || S.fresh ? say().fresh : say().drop); }
         if (o.fall.length >= 10) { S.balls++; CM.toast(o.fall.length + ' down in one go. Have a ' + say().bomb); }
         if (S.endless && before < GOAL && S.score >= GOAL && !gone) { CM.putSave('snowed', s => { s.done[ctx.level.id] = { s: S.score, at: Date.now() }; }); CM.toast(GOAL.toLocaleString() + ' points: ' + say().goal + '. Keep going', 2600); }
-        ctx.save(S); head(); if (S.over) waitingEnd = true;
+        ctx.save(S); head(); if (S.over) { waitingEnd = true; if (S.endless) ctx.stats(s => { s.best = Math.max(s.best || 0, S.score); }); else credit(); }
       }
+      // Counted as soon as the last piece lands, in case the player leaves before the result appears.
+      function credit() { if (S.over === 'won') ctx.credit({ n: Math.min(best.n || 1e9, S.shots) }); }
       function end() {
         const won = S.over === 'won', t = say();
         if (S.endless) { const st = ctx.stats(s => { s.best = Math.max(s.best || 0, S.score); }); return ctx.finish({ won: S.score >= GOAL, title: t.lost, record: { s: st.best }, body: el('div', {}, el('p.big', { text: S.score.toLocaleString() + ' points' }), el('p.muted', { text: 'Best: ' + st.best.toLocaleString() + '. ' + S.shots + ' shots fired.' })), share: t.name + ': ' + t.end + '\n' + t.bad + ' ' + S.score.toLocaleString() + ' points in ' + S.shots + ' shots', retry: 'Again', delay: 200 }); }
@@ -119,7 +121,7 @@
       cv.addEventListener('pointermove', e => { if (!aiming) return; const p = xy(e); aim(p); cv._ok = p.y < G.SHOOT.y - .5; paint(); });
       cv.addEventListener('pointerup', e => { if (!aiming) return; aiming = false; const p = xy(e); if (p.y < G.SHOOT.y - .5) { aim(p); fire(); } paint(); });
       cv.addEventListener('pointercancel', () => { aiming = false; paint(); });
-      const ro = window.ResizeObserver ? new ResizeObserver(() => size()) : null; if (ro) ro.observe(box); size(); head(); if (S.over) ctx.doneBar(null, { next: 'Next level' });
+      const ro = window.ResizeObserver ? new ResizeObserver(() => size()) : null; if (ro) ro.observe(box); size(); head(); if (!S.endless && !ctx.done) credit(); if (S.over) ctx.doneBar(null, { next: 'Next level' });
       return { onResize: size, onTheme() { sprites = {}; paint(); head(); }, destroy() { dead = true; cancelAnimationFrame(raf); if (ro) ro.disconnect(); },
         onKey(k) { if (k === 'ArrowLeft' || k === 'ArrowRight') { ang = Math.max(-G.MAXA, Math.min(G.MAXA, ang + (k === 'ArrowLeft' ? -.045 : .045))); keyAim = true; paint(); } else if (k === ' ' || k === 'ArrowUp' || k === 'ENTER') fire(); else if (k === 'S') swap(); else if (k === 'B') ball(); else return false; } };
     }

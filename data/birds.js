@@ -106,7 +106,7 @@ CM_DATA.birds = [
     { n: 'At the Olympics', w: ['RINGS','MEDALS','PODIUM','ANTHEM'] },
     { n: 'Green ___', w: ['BERET','BELT','HOUSE','THUMB'] } ] },
   { id: 'b22', g: [
-    { n: 'Disney princesses', w: ['RAPUNZEL','ARIEL','BELLE','MULAN'] },
+    { n: 'Disney princesses', w: ['TIANA','ARIEL','BELLE','MULAN'] },
     { n: 'Pantomimes', w: ['ALADDIN','CINDERELLA','PETER PAN','MOTHER GOOSE'] },
     { n: 'Shouted at the pantomime', w: ['BOO','HISS','BEHIND YOU','OH NO IT ISN’T'] },
     { n: 'Famous Peters', w: ['RABBIT','PARKER','SELLERS','GABRIEL'] } ] },

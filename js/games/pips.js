@@ -31,15 +31,25 @@
         n.addEventListener('pointerdown', e => start(e, d, n)); n.addEventListener('click', e => { if (e.detail === 0) turn(d); }); return n;
       }
       function draw() {
-        const v = values(); board.innerHTML = ''; tray.innerHTML = '';
+        const v = values(), had = document.activeElement, on = had && (board.contains(had) || tray.contains(had)) ? had.dataset : null, full = cover(-1); board.innerHTML = ''; tray.innerHTML = '';
         for (let i = 0; i < W * H; i++) {
           if (reg[i] === undefined) continue; const k = reg[i], x = i % W, y = i / W | 0, same = (X, Y) => X >= 0 && Y >= 0 && X < W && Y < H && reg[Y * W + X] === k;
-          board.append(el('div.pp-c', { style: 'grid-area:' + (y + 1) + '/' + (x + 1), 'data-i': i, 'data-k': colour[k], cls: (same(x, y - 1) ? 'jt ' : '') + (same(x + 1, y) ? 'jr ' : '') + (same(x, y + 1) ? 'jb ' : '') + (same(x - 1, y) ? 'jl ' : ''), onclick: () => tapCell(i) }));
+          board.append(el('button.pp-c', { tabindex: armed >= 0 && full[i] === undefined ? '0' : '-1', 'aria-label': (full[i] === undefined ? 'Empty square' : 'Covered square') + ', row ' + (y + 1) + ' column ' + (x + 1) + (P.r[k].t ? ', region ' + rule(P.r[k]) : ''), style: 'grid-area:' + (y + 1) + '/' + (x + 1), 'data-i': i, 'data-k': colour[k], cls: (same(x, y - 1) ? 'jt ' : '') + (same(x + 1, y) ? 'jr ' : '') + (same(x, y + 1) ? 'jb ' : '') + (same(x - 1, y) ? 'jl ' : ''), onclick: () => tapCell(i) }));
         }
         S.at.forEach((p, d) => { if (!p) return; const n = domino(d), ax = p[0] % W, ay = p[0] / W | 0, bx = p[1] % W, by = p[1] / W | 0; n.classList.add('on'); if (S.hinted.includes(d)) n.classList.add('fixed'); n.style.gridArea = Math.min(ay, by) + 1 + '/' + (Math.min(ax, bx) + 1) + '/span ' + (ay === by ? 1 : 2) + '/span ' + (ax === bx ? 1 : 2); board.append(n); });
         P.r.forEach(r => { if (!r.t) return; const c = r.c.reduce((m, q) => (q / W | 0) > (m / W | 0) || ((q / W | 0) === (m / W | 0) && q % W > m % W) ? q : m), s = status(r, v), b = el('b.pp-r', { cls: s, text: rule(r), style: 'grid-area:' + ((c / W | 0) + 1) + '/' + (c % W + 1) }); b.dataset.k = colour[P.r.indexOf(r)]; board.append(b); });
         S.at.forEach((p, d) => { if (p) return; const n = domino(d); n.classList.toggle('armed', armed === d); tray.append(el('div.pp-slot', {}, n)); });
         if (!tray.children.length && !S.over) tray.append(el('p.muted', { text: 'All placed. Check the badges.' }));
+        // Everything was redrawn, so put a keyboard player back where they were.
+        if (on) { const back = on.d !== undefined ? '.pp-d[data-d="' + on.d + '"]' : '.pp-c[data-i="' + on.i + '"]', n = ctx.root.querySelector(back); if (n && (on.d !== undefined || armed >= 0)) n.focus({ preventScroll: true }); else { const t = tray.querySelector('.pp-d') || board.querySelector('.pp-d'); if (t) t.focus({ preventScroll: true }); } }
+      }
+      function onKey(k) {
+        const at = document.activeElement, d = at && at.dataset.d, i = at && at.dataset.i; if (S.over) return false;
+        if (k === 'BACK' && d !== undefined && S.at[d] && !S.hinted.includes(+d)) { S.at[d] = null; return commit(); }
+        if (k === 'Escape' && armed >= 0) { const was = armed; armed = -1; draw(); const n = tray.querySelector('.pp-d[data-d="' + was + '"]'); if (n) n.focus(); return; }
+        if (k.slice(0, 5) !== 'Arrow' || armed < 0) return false; const open = [...board.querySelectorAll('.pp-c[tabindex="0"]')]; if (!open.length) return;
+        if (i === undefined) return open[0].focus(); const [dx, dy] = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[k], x = i % W, y = i / W | 0;
+        const to = open.map(c => { const X = c.dataset.i % W - x, Y = (c.dataset.i / W | 0) - y, ahead = X * dx + Y * dy, off = Math.abs(X * dy) + Math.abs(Y * dx); return { c, ahead, far: ahead + off * 3 }; }).filter(q => q.ahead > 0).sort((a, b) => a.far - b.far)[0]; if (to) to.c.focus();
       }
       function commit() { armed = -1; const all = S.at.every(Boolean), v = values(); if (all && P.r.every(r => status(r, v) === 'ok')) S.over = 'won'; ctx.save(S); draw(); if (S.over) end(); else if (all) CM.toast('Not quite. Look for red badges'); }
       function turn(d) {
@@ -73,9 +83,9 @@
         const cells = P.d[d][0] === need[0] ? P.s[slot] : P.s[slot].slice().reverse(); S.at.forEach((p, i) => { if (p && i !== d && p.some(c => cells.includes(c))) S.at[i] = null; });
         S.at[d] = cells.slice(); S.rot[d] = [0, 1, 2, 3].find(r => second(cells[0], r) === cells[1]); S.hinted.push(d); S.help++; commit();
       }
-      function end() { ctx.finish({ title: 'Pudding is served', body: el('p.muted', { text: ctx.level.label + (S.help ? '. ' + S.help + (S.help === 1 ? ' hint' : ' hints') + ' used.' : '. No hints used.') }), share: secs => 'Pudding Pips: ' + ctx.level.label + '\n' + (S.help ? '✅ ' + S.help + (S.help === 1 ? ' hint' : ' hints') : '⭐ No hints') + (secs ? '\n⏱ ' + CM.fmt(secs) : ''), next: 'Next board' }); }
+      function end() { ctx.finish({ helped: S.help > 0, title: 'Pudding is served', body: el('p.muted', { text: ctx.level.label + (S.help ? '. ' + S.help + (S.help === 1 ? ' hint' : ' hints') + ' used.' : '. No hints used.') }), share: secs => 'Pudding Pips: ' + ctx.level.label + '\n' + (S.help ? '✅ ' + S.help + (S.help === 1 ? ' hint' : ' hints') : '⭐ No hints') + (secs ? '\n⏱ ' + CM.fmt(secs) : ''), next: 'Next board' }); }
       draw(); if (S.over) ctx.doneBar(null, { next: 'Next board' });
-      return { destroy: clean };
+      return { destroy: clean, onKey };
     }
   });
 })();

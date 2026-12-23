@@ -188,11 +188,13 @@
       tools(list) { tools.innerHTML = ''; list.filter(Boolean).forEach(t => { const b = iconBtn(t.icon, t.label, t.fn, 'tool'); if (t.pressed !== undefined) b.setAttribute('aria-pressed', t.pressed); tools.append(b); t.el = b; }); return list; },
       restart() { if (me.timer) me.timer.reset(); putSave(def.id, s => { delete s.state[level.id]; delete s.t[level.id]; }); openGame(def, level.id); },
       next() { if (allDone()) return openLevels(def, level); go(def.id, nextLevel(def, level.id).id); },
-      // Called once when a puzzle ends. r = {won, title, body, share, best (bool), extra}
+      // Counts the puzzle as finished straight away, for games that pause before showing the result.
+      credit(record) { putSave(def.id, s => { s.done[level.id] = Object.assign({ at: Date.now() }, s.done[level.id], record || {}); }); },
+      // Called once when a puzzle ends. r = {won, title, body, share, record, stars, helped (the answer was partly given away, so no best time)}
       finish(r) {
         if (me.timer) me.timer.stop();
         const secs = me.timer && settings.timers ? me.timer.secs : null; let note = '';
-        if (r.won !== false) putSave(def.id, s => { const p = s.done[level.id] || {}; const rec = Object.assign({}, p, r.record || {}); if (secs) { note = p.t ? (secs < p.t ? 'New best time' : 'Best ' + CM.fmt(p.t)) : ''; rec.t = p.t ? Math.min(p.t, secs) : secs; } rec.at = rec.at || Date.now(); s.done[level.id] = rec; });
+        if (r.won !== false) putSave(def.id, s => { const p = s.done[level.id] || {}; const rec = Object.assign({}, p, r.record || {}); if (secs && r.helped) note = 'with help, so it doesn’t count as a best'; else if (secs) { note = p.t ? (secs < p.t ? 'New best time' : 'Best ' + CM.fmt(p.t)) : ''; rec.t = p.t ? Math.min(p.t, secs) : secs; } rec.at = rec.at || Date.now(); s.done[level.id] = rec; });
         const show = () => { const sheet = CM.sheet(r.title, [
           r.stars ? el('div.star-line', { html: STAR(r.stars) }) : null,
           allDone() ? el('p.time-line', { text: 'That’s all ' + levelsOf(def).length + ' finished.' }) : null,
@@ -237,7 +239,7 @@
       choice('Season', 'Snow, or a proper hot one.', 'season', [['north', 'Winter'], ['south', 'Summer']]),
       choice('Look', null, 'look', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']]),
       choice('Falling snow', 'On the front page, in winter.', 'snow', [[false, 'Off'], [true, 'On']]),
-      choice('High contrast', 'Blue and orange in place of green and gold in Yuledle.', 'contrast', [[false, 'Off'], [true, 'On']]),
+      choice('High contrast', 'Orange and blue in place of green and gold in Yuledle.', 'contrast', [[false, 'Off'], [true, 'On']]),
       el('p.muted', { text: STORAGE_OK ? 'Progress is saved in this browser, on this device. Safari may clear it if you stay away for a week, unless you play from your home screen.' : 'This browser is refusing to save anything, so progress will be lost when the page closes.' }),
       el('button.btn.ghost.danger', { text: 'Erase all progress', onclick: () => CM.confirm('Erase everything?', 'Every finished puzzle and every board in progress will be cleared. This can’t be undone.', 'Erase it', () => { CM.games.forEach(g => store.del('g:' + g.id)); store.del('lastGame'); hubY = 0; CM.closeSheets(); if (location.hash === '#/' || !location.hash) hub(); else location.hash = '#/'; CM.toast('Fresh snow'); }) })
     ]);
@@ -323,7 +325,7 @@
   // Enter works a button only if you got to it with Tab. After a click or some typing, Enter belongs to the game.
   let tabbed = false; addEventListener('pointerdown', () => { tabbed = false; }, true);
   addEventListener('keydown', e => {
-    if (e.key === 'Tab') tabbed = true; else if (e.key.length === 1 && e.key !== ' ') tabbed = false;
+    if (e.key === 'Tab' || (e.key === 'Escape' && !stack.length)) tabbed = true; else if (e.key.length === 1 && e.key !== ' ') tabbed = false;
     if (stack.length) {
       const top = stack[stack.length - 1]; if (e.key === 'Enter' && top.enter && document.activeElement === top.el) { e.preventDefault(); top.enter(); return; } if (e.key === 'Escape') { e.preventDefault(); top.close(); }
       if (e.key === 'Tab') { const f = [...top.el.querySelectorAll('button:not([disabled]),a[href],input')]; if (!f.length) return; const a = document.activeElement; if (e.shiftKey && (a === f[0] || a === top.el)) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }

@@ -11,7 +11,7 @@ ANGLE|Go fishing
 SUSPECT|Miss Scarlett, or anyone near the empty chocolate box
 COCOA|Hot chocolate, to an American
 SMELLY|Like the Stilton by Boxing Day
-VEST|Bruce Willis's top, by the end
+VEST|Bruce Willis's grubby top in "Die Hard"
 DANCE|What nine ladies are doing
 SILENCE|What a house full of children lacks on December 25th
 CICADA|Noisy insect of an Australian summer
@@ -72,7 +72,7 @@ SHED|Where Dad hides
 REMOTE|Lost under the wrapping paper: the TV's control
 GINGERBREAD|Edible building material
 DANCER|Reindeer named between Dasher and Prancer
-TAXI|Ride home from the office party
+TAXI|Ride home after one eggnog too many
 SHOT|Regrettable little drink at the office party
 ASH|What's left of the yule log
 HOLY|Like the night in the carol
@@ -113,7 +113,7 @@ MEMBERSHIP|Gym gift that lapses by February
 PASTRY|Filo or puff
 PLAY|Nativity performance
 CANDLE|Its wax ends up on the tablecloth
-HOPE|First candle of Advent
+HOPE|Faith and charity's companion
 RIBBON|You curl it with scissors
 TRY|"Do or do not. There is no ___"
 HANS|Gruber of "Die Hard"

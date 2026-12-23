@@ -11,7 +11,8 @@
     const L = levels(), s = CM.gameSave('yuledle'), cur = L.find(l => l.id === after), cat = catId || (cur ? cur.cat.id : 'trad'), n = len();
     const open = L.filter(l => l.id !== after && !s.done[l.id]);
     const fits = l => !n || l.w.length === n, here = l => l.cat.id === cat, fresh = l => !s.state[l.id];
-    const tiers = [l => here(l) && fits(l) && fresh(l), l => here(l) && fits(l), l => n && !catId && fits(l) && fresh(l), l => n && !catId && fits(l), l => here(l) && fresh(l), here, () => true];
+    const begun = l => s.state[l.id] && !s.state[l.id].over;
+    const tiers = [l => catId && here(l) && fits(l) && begun(l), l => here(l) && fits(l) && fresh(l), l => here(l) && fits(l), l => n && !catId && fits(l) && fresh(l), l => n && !catId && fits(l), l => here(l) && fresh(l), here, () => true];
     let pool = []; for (const t of tiers) { pool = open.filter(t); if (pool.length) break; }
     if (!pool.length) pool = L.filter(l => l.id !== after && fits(l) && (!catId || l.cat.id === catId));
     const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -29,15 +30,19 @@
   CM.register({
     id: 'yuledle', day: 1, name: 'Yuledle', nyt: 'Wordle', reason: 'word to guess', tag: 'One festive word, a handful of guesses', color: '#1d6b4a', print: ['holly', 'gum'], unit: 'Word', files: ['data/yuledle.js'], total: CM_DATA.counts.yuledle, levels, next,
     skip: (l, s) => !s.state[l.id] && !!len() && l.w.length !== len(), // an unstarted word of the wrong length isn't worth going back to
-    help: '<p>Guess the hidden word. After each guess the tiles change colour.</p><ul><li><b>Green</b>: right letter, right place.</li><li><b>Gold</b>: in the word, but somewhere else.</li><li><b>Grey</b>: not in the word.</li></ul><p>Words have five letters unless you choose another length, from four to eight. You get six guesses at four or five letters, seven at six or seven, and eight at eight.</p><p>Every word belongs to a category, shown at the top. Tap it to change the category or the word length. Any guess of the right length is accepted, so there’s no arguing with a dictionary. The bulb gives you one letter, once per word.</p>',
+    get help() { const hc = CM.settings.contrast; return '<p>Guess the hidden word. After each guess the tiles change colour.</p><ul><li><b>' + (hc ? 'Orange' : 'Green') + '</b>: right letter, right place.</li><li><b>' + (hc ? 'Blue' : 'Gold') + '</b>: in the word, but somewhere else.</li><li><b>Grey</b>: not in the word.</li></ul><p>Words have five letters unless you choose another length, from four to eight. You get six guesses at four or five letters, seven at six or seven, and eight at eight.</p><p>Every word belongs to a category, shown at the top. Tap it to change the category or the word length. Any guess of the right length is accepted, so there’s no arguing with a dictionary. The bulb gives you one letter, once per word.</p>'; },
     openLevels(level) {
-      const s = CM.gameSave('yuledle'), body = el('div');
+      const s = CM.gameSave('yuledle'), body = el('div'), was = len(), mine = s.state[level.id]; let going = false;
       const draw = () => {
         const n = len(); body.innerHTML = '';
         body.append(el('h3', { text: 'Word length' }), el('div.seg.wide', {}, [0].concat(LENS).map(v => el('button', { text: v || 'Any', 'aria-pressed': String(v === n), onclick: () => { CM.store.set('yuledleLen', v); draw(); } }))), el('h3', { text: 'Category' }),
-          el('div.cat-list', {}, cats().map(c => { const W = levels().filter(l => l.cat === c && (!n || l.w.length === n)), d = W.filter(l => s.done[l.id]).length; return el('button.cat', { cls: c === level.cat ? 'here' : '', onclick: () => { sheet.close(); const cur = level.cat === c && !s.done[level.id] && (!n || level.w.length === n) ? level : next(level.id, c.id); CM.go('yuledle', cur.id); } }, el('span.em', { text: c.icon, 'aria-hidden': 'true' }), el('span', {}, el('b', { text: c.name }), el('small', { text: c.hint })), el('em', { text: d + '/' + W.length })); })));
+          el('div.cat-list', {}, cats().map(c => { const W = levels().filter(l => l.cat === c && (!n || l.w.length === n)), d = W.filter(l => s.done[l.id]).length; return el('button.cat', { cls: c === level.cat ? 'here' : '', onclick: () => { going = true; sheet.close(); const cur = level.cat === c && !s.done[level.id] && !(mine && mine.over) && (!n || level.w.length === n) ? level : next(level.id, c.id); CM.go('yuledle', cur.id); } }, el('span.em', { text: c.icon, 'aria-hidden': 'true' }), el('span', {}, el('b', { text: c.name }), el('small', { text: c.hint })), el('em', { text: d + '/' + W.length })); })));
       };
-      const sheet = CM.sheet('Choose a category', body); draw();
+      // Closing the panel after changing only the length: swap an untouched word, leave a started one alone.
+      const sheet = CM.sheet('Choose a category', body, { onclose() {
+        const n = len(); if (going || n === was || !n || level.w.length === n || location.hash !== '#/yuledle/' + level.id) return;
+        if (mine) CM.toast('Your next word will have ' + n + ' letters'); else CM.go('yuledle', next(level.id, level.cat.id).id);
+      } }); draw();
     },
     mount(ctx) {
       const { level } = ctx, target = level.w, N = target.length, MAX = tries(N);
@@ -53,6 +58,7 @@
       function paintKeys() { const best = {}; S.g.forEach(g => score(g, target).forEach((s, i) => { const rank = { miss: 1, near: 2, hit: 3 }; if (!best[g[i]] || rank[s] > rank[best[g[i]]]) best[g[i]] = s; })); for (const k in best) kb.mark(k, best[k]); }
       function paintCur() { const r = S.g.length; if (r >= MAX || S.over) return; rows[r].t.forEach((t, i) => { const ghost = !cur[i] && S.hint === i; t.textContent = cur[i] || (ghost ? target[i] : ''); t.classList.toggle('full', !!cur[i]); t.classList.toggle('ghost', ghost); }); }
       S.g.forEach((g, r) => paintRow(r, g, score(g, target))); paintKeys(); paintCur();
+      if (S.over === 'won' && !ctx.done) ctx.credit();
       if (S.over) { showAnswer(); ctx.doneBar(null, { next: 'Next word' }); }
       tools[0].el.disabled = S.hint >= 0 || !!S.over;
 
@@ -75,7 +81,7 @@
       function submit() {
         const g = cur, r = S.g.length, sc = score(g, target), won = g === target; cur = ''; busy = true; S.g.push(g);
         if (won || S.g.length >= MAX) { S.over = won ? 'won' : 'lost'; tally(won); }
-        ctx.save(S);
+        ctx.save(S); if (won) ctx.credit();
         const step = CM.reduced() ? 0 : N > 6 ? 170 : 210;
         rows[r].t.forEach((t, i) => { t.classList.remove('full', 'ghost'); t.textContent = g[i]; setTimeout(() => { if (dead) return; t.classList.add('flip'); setTimeout(() => { t.dataset.s = sc[i]; }, step ? 130 : 0); }, i * step); });
         setTimeout(() => { if (dead) return; paintRow(r, g, sc); paintKeys(); busy = false; if (S.over) end(); else paintCur(); }, N * step + 160);
