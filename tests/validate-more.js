@@ -26,6 +26,11 @@ if (D.pips) {
 }
 if (D.snood) {
   D.snood.forEach(l => l.rows.forEach((r, y) => { if (r.length !== (y % 2 ? 8 : 9)) err(`snood ${l.id} row ${y}`); if (/[^.a-gk]/.test(r)) err(`snood ${l.id} chars`); }));
+  D.snood.forEach(l => { if (!(l.m >= 4 && l.m <= 8)) err(`snood ${l.id} meter`); if (!Array.isArray(l.p) || !(l.p[0] > 2 && l.p[1] > l.p[0])) err(`snood ${l.id} star targets`); });
   if (dupes(D.snood.map(p => p.id)).length) err('snood ids');
   console.log('snood     ', D.snood.length, 'levels');
 }
+// Every jumper's three-star target is one the pretend player has actually managed.
+const jumpers = require('../js/games/jumper.js'), short = require('../tools/make-jumper.js').reachable();
+short.forEach(id => err('jumper ' + id + ': three-star target out of reach'));
+console.log('jumper    ', jumpers.IDS.length * jumpers.SIZES.length, 'jumpers');

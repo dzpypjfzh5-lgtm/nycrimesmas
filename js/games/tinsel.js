@@ -5,7 +5,7 @@
   const levels = () => list || (list = CM_DATA.tinsel.map((t, i) => ({ id: t.id, n: i + 1, name: CM.typo(t.clue), t: Object.assign(t, { clue: CM.typo(t.clue), name: CM.typo(t.name) }) })));
   const near = (a, b) => a !== b && Math.abs(a % W - b % W) <= 1 && Math.abs((a / W | 0) - (b / W | 0)) <= 1;
   CM.register({
-    id: 'tinsel', day: 8, name: 'Tinsel', nyt: 'Strands', reason: 'rows of letters', tag: 'Trace themed words through the tangle', color: '#2f6f9f', unit: 'Tangle', files: ['data/tinsel.js'], total: CM_DATA.counts.tinsel, levels,
+    id: 'tinsel', day: 8, name: 'Tinsel', nyt: 'Strands', reason: 'rows of letters', tag: 'Trace themed words through the tangle', color: '#2f6f9f', print: ['star', 'sun'], unit: 'Tangle', files: ['data/tinsel.js'], total: CM_DATA.counts.tinsel, levels,
     help: '<p>Every letter in the grid belongs to a word that fits the theme. Find them all.</p><ul><li>Drag through neighbouring letters in any direction, diagonals included. Or tap them one by one, then tap the last letter again.</li><li>Themed words stay <b>blue</b>.</li><li>One of them is the <b>garland</b>, which describes the theme and stretches between two opposite sides. It turns <b>gold</b>.</li><li>Words never overlap, and together they use every letter.</li></ul><p>Find three ordinary words of four letters or more to earn a hint. The first hint circles the letters of a themed word; a second on the same word shows the order.</p>',
     mount(ctx) {
       const T = ctx.level.t, words = [T.s].concat(T.w).map((w, i) => ({ w: w.w, p: w.p, gold: i === 0, key: w.p.slice().sort((a, b) => a - b).join() })), extra = new Set(T.hints.split(' '));

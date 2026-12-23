@@ -45,16 +45,32 @@
   if (!isObj(settings.seen)) settings.seen = {};
   // No season chosen yet: go by the time zone, which index.html has already looked up.
   const season = () => settings.season || window.CM_HOME || 'north';
+  CM.season = season;
   function saveSettings() { store.set('settings', settings); applySettings(); }
   const darkQuery = matchMedia('(prefers-color-scheme: dark)');
   function applySettings() {
     const dark = settings.look === 'dark' || (settings.look === 'auto' && darkQuery.matches), r = document.documentElement;
     r.dataset.theme = dark ? 'dark' : 'light'; r.dataset.season = season(); r.dataset.contrast = settings.contrast ? 'high' : 'normal';
-    const m = $('meta[name=theme-color]'); if (m) m.content = getComputedStyle(r).getPropertyValue('--paper').trim();
+    dress();
     if (current && current.game && current.game.onTheme) current.game.onTheme();
     if (current && current.timer) current.timer.sync();
   }
   if (darkQuery.addEventListener) darkQuery.addEventListener('change', applySettings);
+
+  // ---------- Wrapping paper: each game gets its own colour and its own print, one for winter and one for summer ----------
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), mix = (a, b, k) => { const x = rgb(a), y = rgb(b); return '#' + x.map((v, i) => Math.round(v * k + y[i] * (1 - k)).toString(16).padStart(2, '0')).join(''); };
+  const printed = {};
+  function print(def) { const m = def.print[season() === 'south' ? 1 : 0]; return printed[m] || (printed[m] = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="66" height="52" viewBox="0 0 66 52"><g transform="translate(5 2) rotate(-12 11 11) scale(.34)">' + CMI.raw[m] + '</g><g transform="translate(38 28) rotate(12 11 11) scale(.34)">' + CMI.raw[m] + '</g></svg>') + '")'); }
+  const LOOK = { light: { north: '#f3f7f8', south: '#f2f9f7', wash: '#e6eeee', key: '#e2e9e8', k: [.05, .1, .15] }, dark: { north: '#0f1b22', south: '#0d1e22', wash: '#1f323b', key: '#3b515b', k: [.12, .16, .2] } };
+  function dress() {
+    const r = document.documentElement, b = document.body.style, def = current && current.def, L = LOOK[r.dataset.theme];
+    ['--accent', '--on-accent', '--print', '--paper', '--wash', '--key'].forEach(k => b.removeProperty(k));
+    if (def) { const v = { accent: def.color, 'on-accent': '#fff', print: print(def), paper: mix(def.color, L[season()], L.k[0]), wash: mix(def.color, L.wash, L.k[1]), key: mix(def.color, L.key, L.k[2]) }; for (const k in v) b.setProperty('--' + k, v[k]); }
+    if (def && current.page) { const lv = levelsOf(def).find(l => l.id === current.level.id) || current.level; current.page.querySelector('.bar h1').textContent = def.name; current.page.querySelector('.level-btn span').textContent = lvName(def, lv); document.title = def.name + ' · NY Crimesmas'; }
+    const m = $('meta[name=theme-color]'); if (m) m.content = def ? def.color : getComputedStyle(r).getPropertyValue('--paper').trim();
+  }
+  const lvName = (def, l) => l.name || l.label || def.unit + ' ' + l.n, STAR = n => '<span class="stars" role="img" aria-label="' + n + (n === 1 ? ' star' : ' stars') + ' of 3">' + [0, 1, 2].map(i => '<svg viewBox="0 0 64 64" aria-hidden="true"' + (i < n ? ' class="on"' : '') + '>' + CMI.raw.star + '</svg>').join('') + '</span>';
+  CM.stars = STAR;
   CM.reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } };
 
   // ---------- Toast ----------
@@ -72,7 +88,7 @@
     card.append(el('div.sheet-head', {}, el('h2', { text: title }), iconBtn(CMI.close, 'Close', () => api.close())));
     card.append(el('div.sheet-body', {}, body));
     document.body.append(wrap); stack.push(api);
-    requestAnimationFrame(() => wrap.classList.add('on')); card.focus({ preventScroll: true });
+    requestAnimationFrame(() => { if (stack.includes(api)) wrap.classList.add('on'); }); card.focus({ preventScroll: true });
     if (current && current.timer) current.timer.sync();
     return api;
   };
@@ -109,7 +125,7 @@
   // ---------- Celebration ----------
   CM.burst = function () {
     if (CM.reduced()) return;
-    const set = season() === 'south' ? ['sun', 'mango', 'gum', 'prawn', 'star', 'wave'] : ['star', 'bauble', 'holly', 'flake', 'bell', 'gift'];
+    const own = current && current.def.print[season() === 'south' ? 1 : 0], set = season() === 'south' ? ['sun', 'mango', 'gum', 'prawn', 'star', 'wave'] : ['star', 'bauble', 'holly', 'flake', 'bell', 'gift']; if (own) set.push(own, own);
     const layer = el('div.burst', { 'aria-hidden': 'true' }); document.body.append(layer);
     for (let i = 0; i < 26; i++) { const p = el('i', { html: CMI.motif(set[i % set.length]) }); const a = Math.random() * 2 - 1; p.style.cssText = 'left:' + (50 + a * 46) + '%;--x:' + (a * 60 + (Math.random() * 40 - 20)) + 'px;--r:' + (Math.random() * 720 - 360) + 'deg;--s:' + (22 + Math.random() * 22) + 'px;animation-delay:' + Math.random() * .5 + 's;animation-duration:' + (1.8 + Math.random()) + 's'; layer.append(p); }
     setTimeout(() => layer.remove(), 3600);
@@ -131,7 +147,7 @@
   CM.register = def => { CM.games.push(def); CM.byId[def.id] = def; };
   let current = null, routeToken = 0;
   const main = () => $('#app');
-  function unmount() { CM.closeSheets(); document.querySelectorAll('.burst').forEach(b => b.remove()); if (current) { if (current.timer) current.timer.stop(); if (current.game && current.game.destroy) current.game.destroy(); } current = null; }
+  function unmount() { CM.closeSheets(); document.querySelectorAll('.burst').forEach(b => b.remove()); if (current) { if (current.timer) current.timer.stop(); if (current.game && current.game.destroy) current.game.destroy(); } current = null; dress(); }
   const levelsOf = def => def.levels();
   function nextLevel(def, after) {
     if (def.next) return def.next(after);
@@ -154,14 +170,14 @@
     if (token !== routeToken) return;
     const level = pickLevel(def, want), sv = putSave(def.id, s => { s.last = level.id; });
     name('#/' + def.id + '/' + level.id);
-    const page = el('div.game', { 'data-game': def.id, style: '--accent:' + def.color + ';--on-accent:' + (def.ink || '#fff') });
+    const page = el('div.game', { 'data-game': def.id });
     const time = el('span.timer', { hidden: true, 'aria-label': 'Time' }), tools = el('div.tools'), body = el('div.body');
-    const levelBtn = el('button.level-btn', { onclick: () => openLevels(def, level) }, el('span', { text: level.name || level.label || def.unit + ' ' + level.n }), el('i', { html: CMI.down }));
+    const levelBtn = el('button.level-btn', { onclick: () => openLevels(def, level) }, el('span', { text: lvName(def, level) }), el('i', { html: CMI.down }));
     page.append(
       el('header.bar', {}, el('a.icon-btn', { href: '#/', 'aria-label': 'All games', html: CMI.back }), el('h1', { text: def.name }), iconBtn(CMI.help, 'How to play', () => showHelp(def)), iconBtn(CMI.gear, 'Settings', () => showSettings())),
       el('div.subbar', {}, levelBtn, time, tools), body);
     main().append(page);
-    const me = current = { def, level, game: null, timer: null };
+    const me = current = { def, level, page, game: null, timer: null }; dress();
     if (def.timed) me.timer = makeTimer(def.id, level.id, time);
     let bar = null; const allDone = () => { const d = gameSave(def.id).done; return levelsOf(def).every(l => d[l.id]); }, nextText = r => allDone() ? 'Pick another' : r.next || 'Next puzzle';
     const ctx = {
@@ -177,10 +193,11 @@
         const secs = me.timer && settings.timers ? me.timer.secs : null; let note = '';
         if (r.won !== false) putSave(def.id, s => { const p = s.done[level.id] || {}; const rec = Object.assign({}, p, r.record || {}); if (secs) { note = p.t ? (secs < p.t ? 'New best time' : 'Best ' + CM.fmt(p.t)) : ''; rec.t = p.t ? Math.min(p.t, secs) : secs; } rec.at = rec.at || Date.now(); s.done[level.id] = rec; });
         const show = () => { const sheet = CM.sheet(r.title, [
+          r.stars ? el('div.star-line', { html: STAR(r.stars) }) : null,
           allDone() ? el('p.time-line', { text: 'That’s all ' + levelsOf(def).length + ' finished.' }) : null,
           r.body || null, secs ? el('p.time-line', { text: 'Time ' + CM.fmt(secs) + (note ? ' · ' + note : '') }) : null,
           el('div.row-btns', {}, r.retry ? el('button.btn.ghost', { text: r.retry, onclick: () => { sheet.close(); ctx.restart(); } }) : null, r.share ? el('button.btn.ghost', { onclick: () => CM.share(typeof r.share === 'function' ? r.share(secs) : r.share), text: 'Share' }) : null, el('button.btn', { text: nextText(r), onclick: () => { sheet.close(); (r.onnext || ctx.next)(); } })),
-          el('a.quiet', { href: '#/', text: 'All twelve games', onclick: () => sheet.close() })], { cls: 'result' }); };
+          el('a.quiet', { href: '#/', text: 'All twelve games', onclick: () => sheet.close() })], { cls: 'result' }); sheet.el.prepend(el('div.wrap', { cls: r.won === false ? 'lost' : '', 'aria-hidden': 'true', html: '<i>' + CMI.motif(def.print[season() === 'south' ? 1 : 0]) + '</i>' })); };
         ctx.doneBar(show, r);
         if (r.won !== false) CM.burst();
         setTimeout(() => { if (current === me) show(); }, CM.reduced() ? 100 : r.delay == null ? 700 : r.delay);
@@ -200,8 +217,8 @@
     const L = levelsOf(def), s = gameSave(def.id), groups = []; L.forEach(l => { let g = groups.find(x => x.n === (l.group || '')); if (!g) groups.push(g = { n: l.group || '', l: [] }); g.l.push(l); });
     const doneN = L.filter(l => s.done[l.id]).length;
     const sheet = CM.sheet('Choose a puzzle', [el('p.muted', { text: doneN + ' of ' + L.length + ' finished' })].concat(groups.map(g => el('section', {}, g.n ? el('h3', { text: g.n }) : null, el('div', { cls: g.l[0].name ? 'level-list' : 'level-grid' }, g.l.map(l => {
-      const d = s.done[l.id], st = d ? 'done' : s.state[l.id] ? 'going' : '';
-      return el('button.lv', { cls: st + (l.id === level.id ? ' here' : ''), 'aria-label': (l.name || def.unit + ' ' + l.n) + (d ? ', finished' : st ? ', in progress' : ''), onclick: () => { sheet.close(); go(def.id, l.id); } }, el('b', { text: l.name || l.n }), d ? el('i', { html: CMI.tick }) : l.sub ? el('small', { text: l.sub }) : null);
+      const d = s.done[l.id], n = d && def.stars ? def.stars(d, l) : 0, st = d ? 'done' : s.state[l.id] ? 'going' : '';
+      return el('button.lv', { cls: st + (l.id === level.id ? ' here' : ''), 'aria-label': lvName(def, l) + (d ? ', finished' + (n ? ', ' + n + (n === 1 ? ' star' : ' stars') : '') : st ? ', in progress' : ''), onclick: () => { sheet.close(); go(def.id, l.id); } }, el('b', { text: l.name || l.n }), n ? el('em', { html: STAR(n) }) : d ? el('i', { html: CMI.tick }) : l.sub ? el('small', { text: l.sub }) : null);
     }))))));
     const here = $('.lv.here', sheet.el); if (here) here.scrollIntoView({ block: 'center' });
   }
@@ -263,7 +280,7 @@
       el('div.scene', {}, el('div.view', { html: scene() }), seasonSwitch()),
       el('div.lede', {}, el('div', {}, el('h2', { text: 'The twelve games of Crimesmas' }), el('p', { text: lit === 12 ? 'Every bauble lit. ' + done + ' of ' + total + ' puzzles finished.' : lit ? 'Finish a puzzle in each game to light the tree: ' + lit + ' of 12 so far, ' + done + ' of ' + total + ' puzzles done.' : total + ' puzzles, no adverts, no clock unless you want one. Finish one in each game to light the tree.' })),
         el('div.row-btns', {}, lastDef ? el('a.btn', { href: '#/' + lastDef.id, text: 'Back to ' + lastDef.name }) : null, el('button.btn.ghost', { onclick: surprise, text: 'Surprise me' }))),
-      el('nav.shelf', { 'aria-label': 'Games' }, CM.games.map(g => { const n = doneOf(g), t = totalOf(g); return el('a.card', { href: '#/' + g.id, style: '--accent:' + g.color, 'aria-label': g.name + ', ' + g.tag + ', ' + n + ' of ' + t + ' finished' }, el('div.art', { html: CMI.game(g.id) }, el('span.day', {}, el('b', { text: String(g.day) }))), el('div.txt', {}, el('h3', { text: g.name }), el('p', { text: g.tag }), el('div.prog', {}, el('i', { style: 'width:' + (t ? Math.min(100, Math.round(n / t * 100)) : 0) + '%' })), el('small', { text: n ? n + ' of ' + t : t + ' to unwrap' }))); })),
+      el('nav.shelf', { 'aria-label': 'Games' }, CM.games.map(g => { const n = doneOf(g), t = totalOf(g); return el('a.card', { href: '#/' + g.id, style: '--accent:' + g.color + ';--print:' + print(g), 'aria-label': g.name + ', ' + g.tag + ', ' + n + ' of ' + t + ' finished' }, el('div.art', { html: CMI.game(g.id) }, el('span.day', {}, el('b', { text: String(g.day) }))), el('div.txt', {}, el('h3', { text: g.name }), el('p', { text: g.tag }), el('div.prog', {}, el('i', { style: 'width:' + (t ? Math.min(100, Math.round(n / t * 100)) : 0) + '%' })), el('small', { text: n ? n + ' of ' + t : t + ' to unwrap' }))); })),
       el('footer.foot', { html: 'A homemade Christmas present. Not connected with The New York Times, who are much more serious about this sort of thing.' })));
     scrollTo(0, y);
     startSnow();

@@ -23,161 +23,161 @@ ICE|What's in the esky with the prawns
 ERGO|Therefore, to Caesar
 WON|Came first in the family Monopoly game
 @m03
-##SHY #THEE WHEAT HALT# OWL##
+##SHY #THEE WHEAT HALL# OWL##
 SHY|Hiding behind Mum's legs from Santa
 THEE|"We wish ___ a merry Christmas" (old style)
 WHEAT|Cereal crop in the Christmas loaf
-HALT|"Who goes there?" opener
 OWL|Hedwig, delivered to Harry as a gift
 SHELL|Souvenir of a beach Christmas
-HEAT|What you can't beat in Darwin in December
 YET|"Are we there ___?"
 THAW|What Frosty dreads
 WHO|Resident of a town the Grinch burgled
+HEAL|Get better, as a carving injury does
+HALL|Thing to deck
 @m04
-SAW## HEAT# YOKED #NEAR ##SKY
-SAW|"I ___ Mommy kissing Santa Claus"
-HEAT|Reason to have a cold Christmas lunch
+FAT## REAL# YOKED #NEAR ##SKY
 YOKED|Joined, like a pair of oxen at the stable
 NEAR|Close, as Christmas is on the 23rd
 SKY|Reindeer thoroughfare
-SHY|Lacking the nerve for charades
 AEON|How long it is until Christmas, aged five
-WAKES|Gets up at 5am on the 25th
-TEAK|Garden furniture wood
 DRY|Like an overdone turkey
+FAT|Goose ___, for the roast potatoes
+FRY|Cook leftovers for bubble and squeak
+TAKES|Needs, as a toy does four AA batteries
+REAL|Like Santa
+LEAK|Plumber's Boxing Day call-out
 @m05
-#RUM# LASER AZURE BEARD #SLY#
-RUM|Pirate's contribution to the eggnog
-LASER|Beam that Buzz Lightyear claims to have
-AZURE|The colour of the sky over Bondi
-BEARD|Cotton wool item for a department store Santa
+#RIM# CODED OPERA WEARY #SLY#
 SLY|Like a fox, or a certain Stallone
-RAZES|Demolishes completely, as a rival gingerbread house
-USUAL|"The ___, please" (regular's order)
 MERRY|After the third sherry
-LAB|Dr Finkelstein's workplace in Halloween Town
-RED|The colour of Rudolph's nose
+RIM|Where the salt goes on a margarita
+ROPES|They hold the presents on the sleigh
+IDEAL|Perfect, as a gift
+CODED|Written so only spies can read it
+COW|One lowing in the stable
+DAY|Boxing ___
+OPERA|"Hansel and Gretel" is one, but "The Nutcracker" isn't
+WEARY|How the world feels before it rejoices, in "O Holy Night"
 @m06
-#PORT REFER UNTIE SCENE HENS#
-PORT|Drink for passing to the left
-REFER|Send to a specialist
-UNTIE|Open a present the patient way
-SCENE|Nativity display
+#LOST PANTO UNION SCOPE HENS#
 HENS|Three French ones
-PENCE|Six___: lucky coin in a Christmas pudding
-OFTEN|How frequently "All I Want for Christmas" is played
-REINS|Santa holds them
-TREE|Place for a partridge
-RUSH|Last-minute shoppers do it
+LOST|How Kevin ended up in New York
+LANCE|Knight's weapon
+ONION|Stuffing ingredient that makes you cry
+STOPS|What the music does in pass the parcel
+TONE|Muscle ___, gone by New Year
+PANTO|Oh no it isn't! Oh yes it is!
+PUSH|Pull's opposite
+UNION|Santa's elves could do with one
+SCOPE|Room to manoeuvre
 @m07
-#PEST #ALTO ENVOY VEER# ELSE#
-PEST|Annoying little brother, say
-ALTO|Carol part below soprano
-ENVOY|Diplomatic messenger, like Gabriel
-VEER|Change direction, as an elf-driven sleigh might
-ELSE|"What ___ did you get?"
-PANEL|Chocolate-hiding door on an Advent calendar
-ELVES|Workforce with pointy ears
-STORE|Macy's or Gimbels
-TOY|Woody or Buzz
-EVE|The night before
+#ALAS #DONE DODGE URGE# BEER#
+DUB|Reggae's echoey offshoot
+URGE|That feeling about the last mince pie
+BEER|It's left out for Santa in Australia
+ALAS|Hamlet's word for poor Yorick
+ADORE|"O come, let us ___ Him"
+LODGE|Building at a ski resort
+ANGER|What Monopoly brings out
+SEE|Spot
+DONE|Cooked through
+DODGE|Avoid, as a snowball
 @m08
-##JOY #LONE FILLS ALLY# TOY##
+##JOY #GONE CALLS ALLY# BAY##
 JOY|"___ to the World"
-LONE|Like the Ranger
-FILLS|Stuffs, as a stocking
 ALLY|Sgt Powell, to John McClane
-TOY|Train or teddy
 JOLLY|Like old Saint Nicholas
 ONLY|"___ 364 sleeps to go"
 YES|Virginia's answer about Santa Claus
-LILO|Christmas present for the pool
-FAT|What you roast potatoes in
+GONE|Like the good chocolates by Boxing Day
+GALA|Fancy night out
+CALLS|Rings the relatives
+CAB|Black London ride
+BAY|Botany or Byron
 @m09
-##IVY #TREE BOOST AUNT# TRY##
-IVY|Holly's partner in song
-TREE|It's green, then dead, then all over the carpet
+##IMP #TRIO BOOST AUNT# TRY##
 BOOST|What coffee gives a parent on Christmas morning
 AUNT|Giver of hand-knitted jumpers
 TRY|Taste, as a brussels sprout
 IRONY|A fire station burning down has it
-VEST|What John McClane has on instead of a shirt
-YET|"Don't open it ___!"
 TOUR|What Mariah's band is on every December
 BAT|It's needed for the Boxing Day Test
+IMP|Naughty little sprite
+MIST|Low cloud over the paddock at dawn
+POT|Plant's present wrapping
+TRIO|The wise men, numerically
 @m10
-##HAT WHOLE HALTS ALLOT TOY##
-HAT|Paper thing out of a cracker
-WHOLE|Like a pie nobody has cut
+##RAT WHALE HALTS ALLOT TOY##
 HALTS|Stops
 ALLOT|Share out, as the last roast potatoes
 TOY|Drum or doll
-HOLLY|Mrs McClane, or a prickly plant
 ALTO|Voice in the choir
 TEST|Boxing Day fixture at the MCG
 WHAT|"___ Child Is This?"
 HALO|Tinsel, on a nativity play angel
+RAT|Mouse's bigger cousin
+RALLY|Long exchange in tennis
+WHALE|Jonah's accommodation
 @m11
-HAM## ACED# TILES #DOVE ##NOW
-HAM|Glazed centrepiece
-ACED|Got full marks in
-TILES|Scrabble needs a hundred
-DOVE|Turtle ___, half of a gift for day two
-NOW|"___ I have a machine gun. Ho ho ho."
-HAT|It brought Frosty to life
-ACID|Lemon juice, for one
-MELON|Watery wedge at a summer Christmas
-DEVO|"Whip It" band in flowerpot hats
-SEW|Attach a button, say
+ACT## ROOM# MOTEL #LAME ##LOG
+ACT|Panto section
+ARM|Snowman's stick
+COOL|Like the other side of the pillow
+TOTAL|Number at the bottom of the receipt
+ROOM|There was none at the inn
+MEMO|Office note
+MOTEL|Roadside inn
+LEG|Turkey part that gets fought over
+LAME|Like most cracker jokes
+LOG|Yule ___
 @m12
-##FIR #TIDE DARED ELSA# WET##
-FIR|Tree that keeps its needles, in theory
-TIDE|Sandcastle destroyer
-DARED|Challenged, as Flick was with the frozen flagpole
-ELSA|She lets it go
-WET|Like the Bandits in Home Alone
-FIRST|What Noel was, in the carol
-IDEA|Light bulb moment
-RED|The suit's colour
-TALE|"A Christmas Carol", for one
-DEW|Drops on the lawn at dawn
+##FAN #HERO LINEN ORCA# WEE##
+FAN|Relief on a 40-degree Christmas Day
+FENCE|What the backyard cricket ball goes over
+AREA|Length times width
+NON|French refusal
+HERO|John McClane, for one
+HIRE|Rent, as a Santa suit
+LINEN|Good tablecloth material
+LOW|Moo, like the cattle in "Away in a Manger"
+ORCA|Black and white killer
+WEE|Small, in Scotland
 @m13
-##FIR SPICE TALON AGENT RED##
+##FIR SPICE TALON AGENT BED##
 FIR|Nordmann, for one
 SPICE|Nutmeg or cinnamon
 TALON|Eagle's claw
 AGENT|Johnson, no relation, in Die Hard
-RED|Traditional stocking colour
 FILED|Put away in the cabinet
 ICON|Thing to tap on a phone
 RENT|Musical that begins and ends on Christmas Eve
-STAR|It guided three kings
 PAGE|He followed Good King Wenceslas
+STAB|Have a ___ at carving
+BED|Where the children should be by now
 @m14
-EGG## VEIN# ENROL #ELSA ##SEW
-EGG|Nog ingredient
-VEIN|Blue streak in Stilton
-ENROL|Sign up
-ELSA|Anna's frosty sister
+ADD## PIER# TRAIN #ELSE ##SEW
 SEW|Make Sally of Halloween Town, or mend her
-EVE|December 24th, for one
-GENE|What cousins have in common
-GIRLS|Spice ___, with three UK Christmas No. 1s in a row
-NOSE|It's a carrot, on a snowman
-LAW|Jude of "The Holiday"
+ADD|Do sums
+APT|Fitting
+DIRE|Really dreadful
+DEALS|Boxing Day bargains
+PIER|Seaside structure in Brighton
+RISE|What a Yorkshire pudding should do
+TRAIN|The Polar Express, for one
+NEW|Like everybody's socks on the 25th
+ELSE|"Or ___!"
 @m15
-EGG## LORD# FLOOR #DATA ##NET
-EGG|What each of six geese was a-laying
+OFF## LORD# DREAM #DATA ##KEN
 LORD|One of ten leaping
-FLOOR|Where the wrapping paper ends up
 DATA|A naughty-or-nice list, to an accountant
-NET|Goalie's area
-ELF|Buddy, for one
-GOLD|The best of the Magi's gifts
-GROAN|Response to a cracker joke
-DOTE|Be a typical grandparent
-RAT|Scabbers, as far as Ron knew
+OFF|Past eating, like the prawns by Sunday
+OLD|"Jolly ___ Saint Nicholas"
+FORD|Harrison of "Star Wars"
+FREAK|Lose it, with "out"
+DATE|Sticky fruit, or the 25th
+DREAM|Bing Crosby has one, of a white Christmas
+MAN|Word after snow or gingerbread
+KEN|Barbie's plus-one
 @m16
 #CAKE COCOA ARIAS SADLY ELSA#
 CAKE|It may have marzipan under the icing
@@ -191,17 +191,17 @@ KOALA|Gum tree dweller
 EASY|"___ peel" (satsuma's selling point)
 CASE|It gets packed for Christmas at Nan's
 @m17
-BOW## ONES# OCEAN #EDGE ##YET
-BOW|Finishing touch on a present
+TON## ONES# OCEAN #EDGE ##SAT
 ONES|"Loved ___"
 OCEAN|What Santa spends most of the night flying over
 EDGE|Where the jigsaw begins
-YET|"The Ghost of Christmas ___ to Come"
-BOO|Panto audience's cry
 ONCE|"___ in Royal David's City"
-WEEDY|Like an untended garden
-SAGE|Onion's partner in stuffing
 NET|Kind of curtain, for nosy neighbours
+TON|Hundred runs in the Boxing Day Test
+TOO|As well
+NEEDS|Requires
+SAGA|Long Norse story
+SAT|Took a seat
 @m18
 ##BOW CLOVE HONES EVENT WED##
 BOW|Archer's need, or a present's
@@ -215,65 +215,65 @@ WEST|The three kings travelled this way
 CHEW|Get through nougat, eventually
 LOVE|It, actually, is all around
 @m19
-##IVY #KNEE FEAST RENT# ONE##
-IVY|Plant that climbs the wall
-KNEE|Seat for a child with a wish list
-FEAST|Christmas lunch, basically
-RENT|Stable fee?
-ONE|Horse count for an open sleigh
-INANE|Like most cracker jokes
-VEST|Undergarment for a cold Christmas
-YET|"You haven't seen the best present ___"
-KEEN|Up at 4am in reindeer pyjamas
-FRO|To and ___
+##CAM #LIME RAVEN AKIN# GEL##
+AMEN|End of grace
+AKIN|Related
+CAM|River through Cambridge
+CIVIL|How relatives are until the Monopoly comes out
+MEN|Three wise ___
+LIME|Margarita garnish
+LAKE|Swan ___
+RAVEN|Poe's visitor, who says "Nevermore"
+RAG|What old pyjamas become
+GEL|Hair product
 @m20
-HAT## ARID# METAL #ALTO ##EAT
-HAT|Snowman's topper
-ARID|Like the Red Centre
-METAL|Tinsel was once made of it
-ALTO|Kind of saxophone
-EAT|What everybody does until New Year
-HAM|It goes in sandwiches until January
-AREA|Length times width
-TITLE|"Miracle on 34th Street", say
-DATA|Facts and figures
-LOT|"I don't want a ___ for Christmas"
+AGO## TORN# ELBOW #FIVE ##TAB
+WEB|Spider's decoration
+AGO|"Long time ___ in Bethlehem"
+ATE|Polished off
+GOLF|Game with clubs and holes
+ORBIT|Go round and round the Earth
+TORN|Like the wrapping paper by 6am
+NOVA|Star that suddenly gets brighter
+ELBOW|It shouldn't be on the table
+FIVE|Gold ring count
+TAB|Running total at the bar
 @m21
-##HAM #SALE BURST UNDO# SKY##
+##HAM #TALE BURST UNDO# SAY##
 HAM|Bone-in Christmas favourite
-SALE|Boxing Day attraction
 BURST|What every balloon has done by New Year's Day
 UNDO|Loosen, as a belt after lunch
-SKY|Where to look at midnight on the 24th
 HARDY|Laurel's partner
 ALSO|Too
 MET|Came across
-SUNK|Like the sultanas in a bad fruitcake
 BUS|You wait ages for one, then three come at once
+TALE|"The Winter's ___"
+TUNA|Fish in a sandwich
+SAY|Have your ___
 @m22
-##FIG #GENE TRACT WISH# OPT##
-FIG|Pudding fruit in "We Wish You a Merry Christmas"
-GENE|Kelly of "Singin' in the Rain"
-TRACT|Religious pamphlet
+##ALL #TRUE TWIST WISH# ONE##
 WISH|Verb with you, a Merry and Christmas
-OPT|Choose
-FEAST|Whoville's roast beast occasion
-INCH|2.54 centimetres
-GET|"What did you ___?"
-GRIP|Snow boots provide it
 TWO|Number of turtle doves
+ALL|"___ I Want for Christmas Is You"
+ARISE|Get up, biblically
+LUSH|Like a well-watered lawn
+LET|"___ it snow"
+TRUE|"My ___ love gave to me"
+TWIN|Schwarzenegger or DeVito, in a 1988 film
+TWIST|Oliver, who asked for more
+ONE|Number of partridges
 @m23
-##EVE #SVEN SPEND PART# ANY##
-EVE|Christmas ___
+##EWE #SVEN SPEED PARK# ANY##
 SVEN|Kristoff's reindeer
-SPEND|Do some shopping
-PART|Bad news on the instructions: one is missing
 ANY|"___ more gravy?"
 EVERY|"God bless us, ___ one!"
-VENT|Nakatomi Plaza crawl space
 END|"The ___" (film's last words)
 SPAN|What a bridge does
 SPA|Voucher destination for a tired mum
+EWE|Female in the shepherds' flock
+WEEK|From Christmas Day to New Year's Day, exactly
+SPEED|What Santa needs to get round every house
+PARK|Try to do this at the shops on Christmas Eve
 @m24
 ##COY #GALE URBAN SELF# EYE##
 COY|Like someone hovering near the mistletoe
@@ -287,29 +287,29 @@ YEN|Money in Japan, where Christmas dinner is KFC
 GREY|Slush's colour
 USE|What nobody can find for a fondue set
 @m25
-ICE## NULL# KEVIN #DEVO ##SET
-ICE|What an igloo ends up as, given time
-NULL|Void's partner
-KEVIN|He was home, alone
-DEVO|Band whose name is short for "de-evolution"
+ARC## GEAR# ELVIS #YETI ##SET
 SET|Lay, as the Christmas table
-INK|It runs out halfway through the Christmas cards
-CUED|Prompted the third shepherd
-ELVES|The shoemaker's night shift
-LIVE|How the Carols by Candlelight are broadcast
-NOT|"'Twas the night... ___ a creature was stirring"
+ARC|Rainbow's shape
+AGE|What the candles on a cake add up to
+RELY|Count (on)
+CAVES|Homes for bats and Grinches
+GEAR|Reverse, for one
+RITE|Solemn ceremony
+ELVIS|He had a "Blue Christmas"
+SIT|Have a chair
+YETI|Abominable snowman
 @m26
-##PIE #MARV CANOE OMEN# PAL##
-PIE|Mince ___
-MARV|Harry's partner in crime
+##PIT #MARE CANOE OMEN# PAL##
 CANOE|Boat with a paddle
 OMEN|Sign of things to come
-PAL|"Welcome to the party, ___!"
-PANEL|Quiz show team
 IRON|It fell down the laundry chute onto Marv
-EVE|Adam's Christmas-sounding partner
 MAMA|Papa's partner, in her kerchief
 COP|John McClane, for one
+TEE|Golfer's peg
+MARE|Female horse
+PIT|What's inside a cherry
+PANEL|Line-up on a comedy quiz show
+PAL|Chum
 @m27
 #DEER COMMA ROBIN INERT BARS#
 DEER|Rudolph and co.
@@ -323,29 +323,29 @@ EMIRS|Gulf rulers
 RANT|Uncle's after-dinner speech
 CRIB|Away in a manger, there wasn't one for a bed
 @m28
-##JOY #ROBE MELON OGLE# BOY##
-JOY|Comfort's partner in tidings
+##HOP #ROBE MELON OGLE# BOY##
 ROBE|Shepherd's costume, or a dressing gown
 MELON|Honeydew, for example
 OGLE|Look at a shop window, longingly
-BOY|"The Little Drummer ___"
-JOLLY|Holly's partner in a Burl Ives song title
 OBOE|The duck, in "Peter and the Wolf"
-YEN|A longing
 REGO|Aussie car owner's annual bill
-MOB|Kangaroos, collectively
+PEN|Reindeer enclosure
+HOP|Move like a wallaby
+HOLLY|John McClane's wife in "Die Hard"
+MOB|Group of kangaroos
+BOY|Tiny Tim, for one
 @m29
-#HEAT CELLO HAVEN OVERS WEST#
+#HEAT CELLO HAVEN OVERS PEST#
 HEAT|Australian Christmas complaint
 CELLO|Yo-Yo Ma's instrument
 HAVEN|Safe place
 OVERS|There are ninety in a day of the Boxing Day Test
-WEST|Where the sun goes down over Cottesloe Beach
 HEAVE|Pull the sleigh out of a drift
 ELVES|Legolas and Buddy
 ALERT|Awake, and listening for hooves
 TONS|Christmas dinner leftovers, by weight
-CHOW|Food, informally
+CHOP|Lamb cut for the barbie
+PEST|Annoying little brother, say
 @m30
 ##PAR #ZERO DANCE INCH# DYE##
 PAR|Golfer's target
@@ -371,13 +371,13 @@ WEED|Unwelcome garden guest
 STAR|Bethlehem's landmark
 HOHO|Two-thirds of a Santa laugh
 @m32
-NOG## EVES# TENOR #NUDE ##SAD
-NOG|Drink with a head of egg
+JOG## EVES# TENOR #NUDE ##SAD
+JOG|New Year's resolution that lasts a week
 EVES|December 24th and 31st
 TENOR|Pavarotti's voice
 NUDE|Like a tree before decorating
 SAD|Like Charlie Brown's tree
-NET|Christmas tree's travelling outfit
+JET|Santa's rival for airspace
 OVEN|"Preheat the ___"
 GENUS|Rangifer, for reindeer
 SODA|Scotch's partner
@@ -407,17 +407,17 @@ READY|"Is it ___ yet?" (kitchen refrain)
 TEES|Golfer's stocking fillers
 CAMP|Pitch tents for the summer holidays
 @m35
-##HAT #LILO SALTY KILO# INS##
-HAT|Party wear from a cracker
-LILO|Inflatable that drifts out to sea
-SALTY|Like the Pacific, or Christmas ham
-KILO|A thousand grams of prawns
-INS|Fill-___ (temporary Santas)
-HILLS|"Over the ___ we go, laughing all the way"
-ALTO|Part for a lower female voice
-TOY|Yo-yo or teddy
-LAIN|Been horizontal since lunch, having ___ down
-SKI|What to do at Thredbo, but not in December
+##MAP #BITE BELOW ITEM# GAS##
+MAP|Santa hasn't needed one in years
+MILES|Frequent flyer's reward
+ATOM|Tiny bit of matter
+PEW|Church seat
+BITE|Proof that Santa tried the mince pie
+BETA|Greek B
+BELOW|Under
+BIG|Like the presents children go for first
+ITEM|Thing on a shopping list
+GAS|Barbecue fuel
 @m36
 ##BET GRAVY OUTER ALONE TEN##
 BET|Flutter on the Boxing Day races

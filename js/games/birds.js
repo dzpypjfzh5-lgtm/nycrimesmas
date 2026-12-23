@@ -6,7 +6,7 @@
   const levels = () => list || (list = CM_DATA.birds.map((b, i) => ({ id: b.id, n: i + 1, b })));
   const bird = '<svg viewBox="0 0 32 28" aria-hidden="true"><path d="M12 23v4M17 23v4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path d="M4 14c0-7 5-12 12-12 5 0 8 3 9 6l5 2-5 2c-1 8-6 12-13 12H1l6-4c-2-2-3-4-3-6z" fill="currentColor"/><path d="M9 13c4 0 7 2 7 6-5 1-8-2-7-6z" fill="var(--paper)" opacity=".55"/><circle cx="19.500" cy="8" r="1.700" fill="var(--paper)"/></svg>';
   CM.register({
-    id: 'birds', day: 4, name: 'Four Calling Birds', nyt: 'Connections', reason: 'groups of four', tag: 'Sort sixteen words into four groups', color: '#a83a6b', unit: 'Board', files: ['data/birds.js'], total: CM_DATA.counts.birds, levels,
+    id: 'birds', day: 4, name: 'Four Calling Birds', nyt: 'Connections', reason: 'groups of four', tag: 'Sort sixteen words into four groups', color: '#a83a6b', print: ['bird', 'bird'], unit: 'Board', files: ['data/birds.js'], total: CM_DATA.counts.birds, levels,
     help: '<p>Find four groups of four words that share something.</p><ul><li>Tap four words, then <b>Submit</b>.</li><li>Each wrong answer frightens off one of your four birds. When they’ve all flown, that’s the round.</li><li>Every word belongs to exactly one group, though plenty of them will look at home in two.</li></ul><p>Groups are coloured by difficulty: gold is the gentlest, then green, then blue, then plum, which is usually wordplay.</p>',
     mount(ctx) {
       const G = ctx.level.b.g, word = i => G[i >> 2].w[i & 3], all = [...Array(16).keys()];

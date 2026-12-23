@@ -7,7 +7,7 @@
   const half = n => '<svg viewBox="0 0 30 30" aria-hidden="true">' + DOTS[n].map(k => '<circle cx="' + (7 + k % 3 * 8) + '" cy="' + (7 + (k / 3 | 0) * 8) + '" r="3"/>').join('') + '</svg>';
   const rule = r => r.t === '=' ? '=' : r.t === '!' ? '≠' : r.t === 's' ? String(r.n) : r.t ? r.t + r.n : '';
   CM.register({
-    id: 'pips', day: 6, name: 'Pudding Pips', nyt: 'Pips', reason: 'the most pips on a half', tag: 'Dominoes with strict instructions', color: '#6b4026', unit: 'Board', files: ['data/pips.js'], total: CM_DATA.counts.pips, timed: true, levels,
+    id: 'pips', day: 6, name: 'Pudding Pips', nyt: 'Pips', reason: 'the most pips on a half', tag: 'Dominoes with strict instructions', color: '#6b4026', print: ['pudding', 'prawn'], unit: 'Board', files: ['data/pips.js'], total: CM_DATA.counts.pips, timed: true, levels,
     help: '<p>Cover the whole board with the dominoes. Each coloured region has a rule about the pips inside it:</p><ul><li><b>A number</b>: the pips in the region add up to exactly that.</li><li><b>=</b>: every half in the region is the same.</li><li><b>≠</b>: every half in the region is different.</li><li><b>&lt;5</b> or <b>&gt;5</b>: the total is less than, or more than, the number.</li><li><b>No badge</b>: anything goes.</li></ul><p>Drag a domino onto the board, or tap it and then tap an empty square. Tap it again to turn it. Drag it off to put it back. A domino may straddle two regions, and matching ends don’t need to touch. A region’s badge gets a tick when its rule is met and turns red when it’s full but wrong.</p>',
     mount(ctx) {
       const P = ctx.level.p, W = P.w, H = P.h, reg = {}, cellsIn = P.r.flatMap(r => r.c); P.r.forEach((r, k) => r.c.forEach(c => { reg[c] = k; }));

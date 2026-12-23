@@ -4,7 +4,7 @@
   const { el } = CM; let list = null;
   const levels = () => list || (list = CM_DATA.boxing.map((b, i) => ({ id: b.id, n: i + 1, b })));
   CM.register({
-    id: 'boxing', day: 12, name: 'Boxing Day', nyt: 'Letter Boxed', reason: 'letters on the box', tag: 'Tie up all twelve letters with ribbon', color: '#b3202f', unit: 'Box', files: ['data/boxing.js'], total: CM_DATA.counts.boxing, levels,
+    id: 'boxing', day: 12, name: 'Boxing Day', nyt: 'Letter Boxed', reason: 'letters on the box', tag: 'Tie up all twelve letters with ribbon', color: '#b3202f', print: ['gift', 'cricket'], unit: 'Box', files: ['data/boxing.js'], total: CM_DATA.counts.boxing, levels,
     help: '<p>Join the letters around the box to make words, until all twelve have been used.</p><ul><li>Words are three letters or longer.</li><li>Consecutive letters must come from <b>different sides</b>.</li><li>Each new word starts with the <b>last letter</b> of the one before.</li><li>Letters can be used more than once.</li></ul><p>Tap letters or drag between them, then press Enter. Every box can be tied up in two words, but use as many as you like.</p>',
     mount(ctx) {
       const B = ctx.level.b, dict = new Set(B.words.split(' ')), side = {}, pos = {}, C = [];

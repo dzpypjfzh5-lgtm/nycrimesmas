@@ -1,7 +1,7 @@
 # WORD | clue | definition | how it works | machine check
 # checks: PIECES joined with + ; {FODDER>RESULT} anagram ; <ABC> reversed ; hid / hidr hidden ; dd cd hom acro
 @c01 Warm-up: Pastry Class
-PASTRY# I#E#E#G PRANCER E#G#E#I REUNION S#L#P#C #BLOTCH
+PASTRY# I#E#E#B PRANCER E#G#E#A REUNION S#L#P#C #BLOTCH
 PASTRY|Fathers have a go at mince pie casing|mince pie casing|PAS (fathers) + TRY (a go)|PAS+TRY
 PRANCER|Reindeer seeking publicity with another, who's lost his head|Reindeer|PR (publicity) + DANCER (another reindeer) without his first letter|PR+ANCER
 REUNION|Family get-together concerning workers' group|Family get-together|RE (concerning) + UNION (workers' group)|RE+UNION
@@ -9,27 +9,27 @@ BLOTCH|Stain: black Scottish water taking in end of carpet|Stain|B (black) + LOC
 PIPERS|Seed that hesitation sows initially for true love's eleven|true love's eleven|PIP (seed) + ER (hesitation) + S ("sows" initially)|PIP+ER+S
 SEAGULL|Main dupe is a notorious chip thief|notorious chip thief|SEA (main) + GULL (dupe)|SEA+GULL
 RECEIPT|Cook recipe with time: keep this in case of returns|keep this in case of returns|Anagram ("cook") of RECIPE with T (time)|{TRECIPE>RECEIPT}
-GRINCH|Smile with church at one who stole Christmas|one who stole Christmas|GRIN (smile) + CH (church)|GRIN+CH
+BRANCH|Cereal at church is part of the tree|part of the tree|BRAN (cereal) + CH (church)|BRAN+CH
 @c02 Warm-up: Second-Class Post
-POSTAGE ##H#N#M THONG#B H#P#E#E E#POLAR T#E#I## APRICOT
+POSTAGE ##H#N#M ALONG#B L#P#E#E B#POLAR U#E#I## MIRACLE
 POSTAGE|After time, what a letter to Santa needs|what a letter to Santa needs|POST (after) + AGE (time)|POST+AGE
-THONG|Flip-flop seen in both on Gumtree|Flip-flop|Hidden in "boTH ON Gumtree"|hid
 POLAR|Politician, a Republican, is extremely cold|extremely cold|POL (politician) + A + R (Republican)|POL+A+R
-APRICOT|Fruit from a tropic, unusually|Fruit|Anagram ("unusually") of A TROPIC|{ATROPIC>APRICOT}
 SHOPPER|Small kangaroo? One's after presents|One's after presents|S (small) + HOPPER (kangaroo)|S+HOPPER
 ANGELIC|Nice gal reformed, like one on top of the tree|like one on top of the tree|Anagram ("reformed") of NICE GAL|{NICEGAL>ANGELIC}
 EMBER|Fiery remnant of December|Fiery remnant|The remnant of "DecEMBER": the whole clue hints at it too|hid
-THETA|Greek character seen in the tavern|Greek character|Hidden in "THE TAvern"|hid
+ALBUM|Al's behind Bublé's Christmas, say|Bublé's Christmas, say|AL + BUM (behind). Michael Bublé's album is called "Christmas"|AL+BUM
+MIRACLE|Reclaim damaged wonder on 34th Street|wonder on 34th Street|Anagram ("damaged") of RECLAIM|{RECLAIM>MIRACLE}
+ALONG|Moving forward with a pine|Moving forward|A + LONG (pine, as in yearn)|A+LONG
 @c03 Warm-up: He's Behind You
-#PUPPET P#N#U#I ALADDIN S#W#D#S SEASIDE E#R#N#L SLEIGH#
+#PUPPET P#N#U#I ALADDIN S#W#D#S SEASIDE E#R#N#L SLEDGE#
 PUPPET|Young dog's favourite Muppet, perhaps|Muppet, perhaps|PUP (young dog) + PET (favourite)|PUP+PET
 ALADDIN|A young man's row in pantomime|pantomime|A + LAD (young man) + DIN (row)|A+LAD+DIN
 SEASIDE|Main team where Aussies spend Christmas|where Aussies spend Christmas|SEA (main) + SIDE (team)|SEA+SIDE
-SLEIGH|Santa's transport to kill, it's said|Santa's transport|Sounds like ("it's said") SLAY (to kill)|hom
 UNAWARE|Peacekeepers, a conflict and the start of Epiphany: clueless|clueless|UN (peacekeepers) + A + WAR (conflict) + E (start of "Epiphany")|UN+A+WAR+E
 PUDDING|The proof's in this, and a sixpence too if you're lucky|all of it|A cryptic definition: the proof of the pudding is in the eating, and a sixpence was traditionally baked into it|cd
 TINSEL|Silent, shimmering decoration|decoration|Anagram ("shimmering") of SILENT|{SILENT>TINSEL}
 PASSES|Goes past Pa's first donkeys|Goes past|P ("Pa's" first) + ASSES (donkeys)|P+ASSES
+SLEDGE|Small shelf for some downhill transport|some downhill transport|S (small) + LEDGE (shelf)|S+LEDGE
 @c04 Warm-up: Jumpers On
 MUPPETS I#I###W TREACLE T#####A EPITHET N###A#E SWIMMER
 MUPPETS|Most of Mum's quiet animals, Michael Caine's Christmas co-stars|Michael Caine's Christmas co-stars|MU (most of "Mum") + P (quiet) + PETS (animals)|MU+P+PETS
@@ -41,27 +41,27 @@ PIE|Bird loses magazine, finds Christmas treat|Christmas treat|MAGPIE (bird) wit
 SWEATER|One who's too hot in this jumper|this jumper|Double definition: one who sweats, and a jumper|dd
 HAM|Bad actor seen at Christmas lunch|seen at Christmas lunch|Double definition|dd
 @c05 Warm-up: Peel Here
-MESSIAH ##A#C#U DITHERS I#S#B#K STUPEFY C#M#R## ORANGES
+MESSIAH ##A#C#O PATTERN E#S#B#E STUPEFY T#M#R## ORANGES
 MESSIAH|State of the lounge on Boxing Day, I sigh: Handel's work!|Handel's work|MESS (state of the lounge on Boxing Day) + I + AH (sigh)|MESS+I+AH
-DITHERS|This red dress? Can't decide|Can't decide|Anagram ("dress") of THIS RED|{THISRED>DITHERS}
 STUPEFY|Setup changed by fairy's extremes: daze|daze|Anagram ("changed") of SETUP + FY ("fairy's" extremes)|{SETUP>STUPE}+FY
 ORANGES|Old cookers, traditional stocking fillers|traditional stocking fillers|O (old) + RANGES (cookers)|O+RANGES
 SATSUMA|Took a seat with maths problem and answer: fruit|fruit|SAT (took a seat) + SUM (maths problem) + A (answer)|SAT+SUM+A
 ICEBERG|Lettuce that caused a titanic problem|all of it|Double definition: a lettuce, and what the Titanic hit|dd
-HUSKY|Hoarse one pulling a sled|one pulling a sled|Double definition|dd
-DISCO|Record old place for dancing|place for dancing|DISC (record) + O (old)|DISC+O
+HONEY|Sharpen end of lolly to get something sweet|something sweet|HONE (sharpen) + Y (end of "lolly")|HONE+Y
+PATTERN|Small talk with new knitter's guide|knitter's guide|PATTER (small talk) + N (new)|PATTER+N
+PESTO|Pasta sauce: nuisance, nothing more|Pasta sauce|PEST (nuisance) + O (nothing)|PEST+O
 @c06 Warm-up: Bank Holiday
-HOLIDAY U###R#U R#CHILL T#L#F#E FEAST#L U#U###O LASHING
+HOLIDAY U###R#U R#CHILL T#L#V#E FLAKE#L U#U###O LASHING
 HOLIDAY|Indian festival time: Christmas, for example|Christmas, for example|HOLI (Indian festival) + DAY (time)|HOLI+DAY
 CHILL|Cold rise? Relax|Relax|C (cold) + HILL (rise)|C+HILL
-FEAST|Fine point for a big meal|big meal|F (fine) + EAST (point of the compass)|F+EAST
 LASHING|Fish eating fireplace remains gets a beating|beating|LING (fish) around ("eating") ASH (fireplace remains)|L+ASH+ING
 HURTFUL|Wounded, nearly stuffed? That's cruel|cruel|HURT (wounded) + FUL (nearly all of "full")|HURT+FUL
-DRIFT|Meaning of a pile of snow|all of it|Double definition: "catch my drift", and a snowdrift|dd
 YULELOG|Christmas record that's good enough to eat|all of it|YULE (Christmas) + LOG (record): the chocolate cake|YULE+LOG
 CLAUS|Part of sentence cut for Santa|Santa|CLAUSE (part of a sentence) with its end cut|CLAUS
+DRIVE|Doctor, I have to get behind the wheel|get behind the wheel|DR (doctor) + I'VE (I have)|DR+IVE
+FLAKE|Loud, inland water becomes a bit of snow|a bit of snow|F (loud, in music) + LAKE (inland water)|F+LAKE
 @c07 Professor's Pudding
-PLUMPUDDING I#N#E#I#N#I EVE#A#SEDAN S#Q#C#C#I#G #LUTE#OOGIE B#I#####E#R ELVES#CASK# M#O#H#R#T#P UNCLE#E#ICE S#A#D#A#O#A ENLISTMENTS
+PLUMPUDDING I#N#E#I#N#I EVE#A#SEDAN S#Q#C#C#I#G #LUTE#OOGIE B#I#####E#R ELVES#CASK# M#O#H#R#T#E UNCLE#E#ICY S#A#D#A#O#E ENLISTMENTS
 PLUMPUDDING|Professor's stodge? It's set alight at Christmas|It's set alight at Christmas|PLUM (Cluedo's professor) + PUDDING (stodge)|PLUM+PUDDING
 EVE|The day before the first woman|all of it|Double definition|dd
 SEDAN|Car used annually, in part|Car|Hidden in "uSED ANnually"|hid
@@ -70,7 +70,6 @@ OOGIE|Halloween Town bogeyman's dance, beheaded|Halloween Town bogeyman|BOOGIE (
 ELVES|Toymakers hidden in shelves|Toymakers|Hidden in "shELVES"|hid
 CASK|Cold request for a barrel|barrel|C (cold) + ASK (request)|C+ASK
 UNCLE|A French cold, the French relative|relative|UN ("a" in French) + C (cold) + LE ("the" in French)|UN+C+LE
-ICE|Headless mice? It's put in the drinks|It's put in the drinks|MICE without the first letter|ICE
 ENLISTMENTS|Silent, nervous chaps, time and second for signings-up|signings-up|Anagram ("nervous") of SILENT + MEN (chaps) + T (time) + S (second)|{SILENT>ENLIST}+MEN+T+S
 PIES|Agents with no leader, often full of mince|often full of mince|SPIES (agents) without the first letter|PIES
 UNEQUIVOCAL|One who, in France, is outspoken and clear|clear|UNE QUI ("one who", in French) + VOCAL (outspoken)|UNE+QUI+VOCAL
@@ -81,10 +80,10 @@ GINGER|Spirit with German root|root|GIN (spirit) + GER (German)|GIN+GER
 BEMUSE|Live with artist's inspiration, or puzzle|puzzle|BE (live) + MUSE (artist's inspiration)|BE+MUSE
 SHEDS|Loses backyard retreats|backyard retreats|Double definition: loses, and garden sheds|dd
 CREAM|Best topping for a mince pie|topping for a mince pie|Double definition: the cream is the best|dd
-PEAS|Exercise like little green things|little green things|PE (exercise) + AS (like)|PE+AS
+EYES|Snowman's bits of coal are votes in favour, we hear|Snowman's bits of coal|Sounds like ("we hear") AYES (votes in favour)|hom
+ICY|Freezing part of epic Yuletide|Freezing|Hidden in "epIC Yuletide"|hid
 @c08 Nuclear Option
-PIE##ATOMIC R#V#A#O#A#H O#ANNOYANCE N#P#G#S#T#E GLOVES#DEER ##R#L#S#L## LOAF#CAMPUS E#T#V#L#I#C ELIMINATE#A K#O#S#D#C#R SUNHAT##ELF
-PIE|Greek character given English dessert|dessert|PI (Greek character) + E (English)|PI+E
+TIE##ATOMIC H#V#A#O#A#H I#ANNOYANCE N#P#G#S#T#E GLOVES#DEER ##R#L#S#L## LOAF#CAMPUS E#T#V#L#I#C ELIMINATE#A K#O#S#D#C#R SUNHAT##ELF
 ATOMIC|Nuclear? A cat in charge!|Nuclear|A + TOM (cat) + IC (in charge)|A+TOM+IC
 ANNOYANCE|Any new canoe capsizing is a nuisance|nuisance|Anagram ("capsizing") of ANY + N (new) + CANOE|{ANYNCANOE>ANNOYANCE}
 GLOVES|Good: really likes winter woollies|winter woollies|G (good) + LOVES (really likes)|G+LOVES
@@ -94,7 +93,6 @@ CAMPUS|Kitsch American university grounds|university grounds|CAMP (kitsch) + US 
 ELIMINATE|Get rid of priest for a minute, then had Christmas dinner|Get rid of|ELI (biblical priest) + MIN (minute) + ATE (had Christmas dinner)|ELI+MIN+ATE
 SUNHAT|Tabloid that's topless: cover for Bondi?|cover for Bondi|SUN (tabloid) + THAT without its top|SUN+HAT
 ELF|Personality, not small, for Santa's little helper|Santa's little helper|SELF (personality) without S (small)|ELF
-PRONG|For no good point of antler|point of antler|PRO (for) + NG (no good)|PRO+NG
 EVAPORATION|Eva's helping to cover a disappearance|disappearance|EVA + PORTION (helping) around ("to cover") A|EVA+POR+A+TION
 TOYS|Trifles that are found under the tree|found under the tree|Double definition: "toys with" and "trifles with"; and presents|dd
 MANTELPIECE|Chap gives phone number and pastry to church: stockings hang here|stockings hang here|MAN (chap) + TEL (phone number) + PIE (pastry) + CE (church)|MAN+TEL+PIE+CE
@@ -104,6 +102,8 @@ SALAD|Small, a boy's least favourite Christmas side|least favourite Christmas si
 LEEKS|Welsh emblems? Drips, say!|Welsh emblems|Sounds like ("say") LEAKS (drips)|hom
 SCARF|Mark on Frosty's head: it goes round his neck|it goes round his neck|SCAR (mark) + F ("Frosty's" head)|SCAR+F
 VISA|Credit card that gets you into the country|all of it|Double definition|dd
+TIE|Draw Dad's predictable present|all of it|Double definition: a draw, and what Dad gets every year|dd
+THING|Night ruined by unnamed object|unnamed object|Anagram ("ruined") of NIGHT|{NIGHT>THING}
 @c09 The Attic
 #Z###E#P#S# GERBIL#ROOF #R#O#A#A#N# COBWEB#YEAR #####O#E#T# GINGERBREAD #N#R#A##### ALTO#TUSSLE #A#Y#I#K#U# SWAN#ORIENT #S#E#N###G#
 GERBIL|German note, mostly, for a child's pet|child's pet|GER (German) + BILL (note) without its last letter|GER+BIL
@@ -147,11 +147,10 @@ FUDGE|Evade the issue with homemade sweets|homemade sweets|Double definition|dd
 GUEST|Visitor estimated, reportedly|Visitor|Sounds like ("reportedly") GUESSED (estimated)|hom
 BABE|Pig found in manger|all of it|Double definition: the film pig, and the baby in the manger|dd
 @c11 Lie-In
-#S#M#J#P#P# SOFA#ICICLE #C#G#N#P#A# SKIING#EAST #####L#R#M# CONGRESSMAN #P#R#B##### DELI#EGGNOG #R#N#L#O#V# PARCEL#LIEU #S#H#S#D#N#
+#S#M#J#L#P# SOFA#ICICLE #C#G#N#G#A# SKIING#HOSE #####L#T#M# CONGRESSMAN #P#R#B##### DELI#EGGNOG #R#N#L#O#V# PARCEL#LIEU #S#H#S#D#N#
 SOFA|Very loud, a place to sleep off lunch|place to sleep off lunch|SO (very) + F (loud) + A|SO+F+A
 ICICLE|It hangs around the gutter in winter, then drops|all of it|A cryptic definition|cd
 SKIING|Second king keeping one going downhill fast|going downhill fast|S (second) + KING around I (one)|S+K+I+ING
-EAST|Eats out, where wise men come from|where wise men come from|Anagram ("out") of EATS|{EATS>EAST}
 CONGRESSMAN|Meeting fellow politician|politician|CONGRESS (meeting) + MAN (fellow)|CONGRESS+MAN
 DELI|Indian city with no hot food shop|food shop|DELHI (Indian city) without H (hot)|DELI
 EGGNOG|Encourage no good drink at Christmas|drink at Christmas|EGG (encourage) + NO + G (good)|EGG+NO+G
@@ -160,14 +159,15 @@ LIEU|Whopper before university place|place|LIE (whopper) + U (university)|LIE+U
 SOCK|Punch for Christmas present from Nan|Christmas present from Nan|Double definition|dd
 MAGI|Some imaginary men who followed a star|men who followed a star|Hidden in ("some") "iMAGInary"|hid
 JINGLEBELLS|Ad tune for whisky that goes all the way|all of it|JINGLE (ad tune) + BELL'S (whisky)|JINGLE+BELLS
-PIPERS|Eleven sent on the eleventh by true love|all of it|A cryptic definition: eleven pipers piping|cd
 PLASMA|Lamps smashed over a TV|TV|Anagram ("smashed") of LAMPS + A|{LAMPS>PLASM}+A
 OPERAS|Soap re-edited? They're on a grander scale|They're on a grander scale|Split "re-edited": anagram ("edited") of SOAP + RE|{SOAPRE>OPERAS}
 GRINCH|George, the king, a short distance from Whoville's villain|Whoville's villain|GR (King George) + INCH (short distance)|GR+INCH
 GOLD|Leave fifty, Daddy's first gift from a wise man|gift from a wise man|GO (leave) + L (fifty) + D ("Daddy's" first)|GO+L+D
 OVEN|Starts to overheat very easily, normally: Christmas Day hot spot|Christmas Day hot spot|First letters ("starts to") of Overheat Very Easily Normally|acro
+LIGHTS|Slight change to what's strung on the tree|what's strung on the tree|Anagram ("change") of SLIGHT|{SLIGHT>LIGHTS}
+HOSE|Stockings: a third of Santa's laugh, then directions|Stockings|HO (a third of "Ho ho ho") + S, E (directions)|HO+S+E
 @c12 First and Last
-FIG#HERETIC E###O#O#W#O ANACHRONISM S###O#K#N#E THAW#WICKET ##R#A#E#L## SATIRE#HEAT T#I#R#M###H ARCHIPELAGO M#L#V#L###N PRESENT#EGG
+FIG#HERETIC E###O#O#W#O ANACHRONISM S###O#K#N#E THAW#WICKET ##R#A#E#L## SATIRE#HEAT T#I#R#M###H ARCHIPELAGO M#L#V#L###N PRESENT#TAG
 FIG|Illustration, briefly, of pudding ingredient|pudding ingredient|Double definition: fig. is short for "figure"|dd
 HERETIC|Dissenter at this point shows twitch|Dissenter|HERE (at this point) + TIC (twitch)|HERE+TIC
 ANACHRONISM|Wristwatch in the Nativity play, perhaps|all of it|A cryptic definition: something from the wrong time|cd
@@ -177,7 +177,6 @@ SATIRE|Took a chair with anger: Swift's speciality|Swift's speciality|SAT (took 
 HEAT|The man at preliminary race|preliminary race|HE (the man) + AT|HE+AT
 ARCHIPELAGO|Pale choir, a good, strange lot of islands|lot of islands|Anagram ("strange") of PALE CHOIR + A + G (good)|{PALECHOIRAG>ARCHIPELAGO}
 PRESENT|Here and now: a gift|all of it|Double definition (triple, if you're generous)|dd
-EGG|Encourage what goes into nog|what goes into nog|Double definition|dd
 FEAST|Fast, eating European spread|spread|FAST around ("eating") E (European)|F+E+AST
 HOHO|A couple of houses, two-thirds of what Santa says|two-thirds of what Santa says|HO (house) twice|HO+HO
 ROOKIE|Chess piece, that is, for a beginner|beginner|ROOK (chess piece) + IE (that is)|ROOK+IE
@@ -188,6 +187,7 @@ ARRIVE|Get in a river, swimming|Get in|Anagram ("swimming") of A RIVER|{ARIVER>A
 STAMP|Put one's foot down: it's required for a letter to Santa|required for a letter to Santa|Double definition|dd
 THONG|Time, half of a Chinese city, for a bit of summer footwear|bit of summer footwear|T (time) + HONG (half of Hong Kong)|T+HONG
 MELT|Go like Frosty in the sun with cheesy toastie|cheesy toastie|Double definition|dd
+TAG|Thanks Grandma, initially, for the label|the label|TA (thanks) + G ("Grandma" initially)|TA+G
 @c13 Returns Desk
 SAINTNICK#W H#C#O#D#N#I R#EXPULSION U###H#Y#F#C GUITAR#WINE ##C#T#D#N## MAID#NOUGAT I#C#T#N###R SELLOTAPE#E E#E#M#T#G#A R#SUBMERGED
 SAINTNICK|Good person to pinch Santa|Santa|SAINT (good person) + NICK (pinch)|SAINT+NICK
@@ -211,13 +211,11 @@ TREAD|Time studied step|step|T (time) + READ (studied)|T+READ
 TOMB|Cat by bishop's resting place|resting place|TOM (cat) + B (bishop)|TOM+B
 EGG|Contender with chicken for first place|all of it|A cryptic definition: which came first?|cd
 @c14 Bush Telegraph
-E#MYRRH#U#H C#A#A#A#T#A LARRIKINISM I#I#S#L#L## PLACID#BIRD S#H#N#S#S#I EACH#INLAWS ##A#L#O#T#P TERRITORIAL O#E#L#Z#O#A Y#Y#OCEAN#Y
+E#MYRRH#U#G C#A#A#A#T#Y LARRIKINISM I#I#S#L#L## PLACID#KING S#H#N#S#S#R EACH#ENGAGE ##A#L#O#T#M TERRITORIAL O#E#L#Z#O#I Y#Y#OCEAN#N
 MYRRH|My two kings and Herod's first wise man's gift|wise man's gift|MY + R + R (two kings) + H ("Herod's" first)|MY+R+R+H
 LARRIKINISM|Mini Karl, sir, playing up? Typical Aussie mischief!|Typical Aussie mischief|Anagram ("playing up") of MINI KARL SIR|{MINIKARLSIR>LARRIKINISM}
 PLACID|Quiet lake, sharp and still|still|P (quiet) + L (lake) + ACID (sharp)|P+L+ACID
-BIRD|Turkey, say, hit over the net|all of it|Double definition: in badminton, the shuttlecock is a bird|dd
 EACH|Per person, some peaches|Per person|Hidden in ("some") "pEACHes"|hid
-INLAWS|Wails miserably, receiving new relations|relations|Anagram ("miserably") of WAILS around N (new)|{WAILSN>INLAWS}
 TERRITORIAL|Rioter trial collapsed: like robins, protective of their patch|like robins, protective of their patch|Anagram ("collapsed") of RIOTER TRIAL|{RIOTERTRIAL>TERRITORIAL}
 OCEAN|Clooney's gang leader, a deep one|a deep one|Double definition: Danny Ocean, and the sea|dd
 ECLIPSE|English trims edge of tree to put in the shade|put in the shade|E (English) + CLIPS (trims) + E (edge of "tree")|E+CLIPS+E
@@ -225,24 +223,24 @@ MARIAHCAREY|She doesn't want a lot for Christmas|all of it|A cryptic definition:
 RAISIN|Lifting, not good for old grape|old grape|RAISING (lifting) without G (good)|RAISIN
 HAIL|Greet shower of ice|shower of ice|Double definition|dd
 UTILISATION|It is a lout in troubled employment|employment|Anagram ("troubled") of IT IS A LOUT IN|{ITISALOUTIN>UTILISATION}
-HAM|Noah's son, glazed at Christmas|glazed at Christmas|Double definition|dd
-DISPLAY|Princess's drama show|show|DI'S (princess's) + PLAY (drama)|DIS+PLAY
 SNOOZE|Press this for a post-lunch kip|all of it|A cryptic definition: the button on the alarm clock|cd
 LILO|Stitch's mate floating in the pool|floating in the pool|Double definition: "Lilo & Stitch", and an inflatable|dd
 TOY|Woody, say, to the end of Story|Woody, say|TO + Y ("the end of Story")|TO+Y
+GYM|My, good to return where resolutions go to die|where resolutions go to die|MY + G (good), all reversed ("to return")|<MYG>
+KING|Wenceslas, say, making without Mum|Wenceslas, say|MAKING without MA (Mum)|KING
+GREMLIN|Merlin, good when muddled? One not to feed after midnight|One not to feed after midnight|Anagram ("when muddled") of MERLIN + G (good)|{MERLING>GREMLIN}
+ENGAGE|English time to take on staff|take on staff|ENG (English) + AGE (time)|ENG+AGE
 @c15 Night Shift
-C#SKY#SLUSH O#U#O#L#N#I MISTYPE#I#N E#C#O#I#F#G TREE#IGNITE ##P#T#H#C## PYTHON#GALA R#I#F#S#T#N A#B#FLAKING W#L#E#R#O#E NIECE#INN#L
+L#SKY#SLUSH I#U#O#L#N#I MISTYPE#I#N I#C#O#I#F#G TREE#IGNITE ##P#T#H#C## PYTHON#PALM R#I#F#S#T#A A#B#FLAKING W#L#E#R#O#I NIECE#INN#C
 SKY|Broadcaster up above|up above|Double definition: the TV company, and what's overhead|dd
 SLUSH|Small drunk in dirty snow|dirty snow|S (small) + LUSH (drunk)|S+LUSH
 MISTYPE|Foggy exercise: hit the wrong key|hit the wrong key|MISTY (foggy) + PE (exercise)|MISTY+PE
 TREE|What's dressed and lit in December|all of it|A cryptic definition|cd
 IGNITE|I get in, drunk, and light the pudding|light the pudding|Anagram ("drunk") of I GET IN|{IGETIN>IGNITE}
 PYTHON|Cleese, perhaps, or one who'll give you a squeeze|one who'll give you a squeeze|Double definition: a Monty Python member, and a constrictor|dd
-GALA|Girl given a party|party|GAL (girl) + A|GAL+A
 FLAKING|State monarch is falling apart, like pastry|falling apart, like pastry|FLA (Florida, a state) + KING (monarch)|FLA+KING
 NIECE|French resort welcoming English relative|relative|NICE (French resort) around E (English)|NI+E+CE
 INN|Full house at Christmas|all of it|A cryptic definition: there was no room|cd
-COMET|One with a long tail pulling a sleigh|pulling a sleigh|Double definition|dd
 SUSCEPTIBLE|Public sets out with energy, easily influenced|easily influenced|Anagram ("out") of PUBLIC SETS + E (energy)|{PUBLICSETS>SUSCEPTIBL}+E
 YOYO|Hi, hi! It has its ups and downs|It has its ups and downs|YO (hi) twice|YO+YO
 SLEIGH|Second actress Vivien's one-horse open vehicle|one-horse open vehicle|S (second) + LEIGH (Vivien, the actress)|S+LEIGH
@@ -250,8 +248,10 @@ UNIFICATION|If in auction, mixed up: coming together|coming together|Anagram ("m
 HINGE|Depend on a door part|door part|Double definition|dd
 TOFFEE|Rotten, stuck in golfer's peg: sticky stuff|sticky stuff|OFF (rotten) inside TEE (golfer's peg)|T+OFF+EE
 PRAWN|Quiet, uncooked, new item for the barbie|item for the barbie|P (quiet) + RAW (uncooked) + N (new)|P+RAW+N
-ANGEL|Glean unusual topper for the tree|topper for the tree|Anagram ("unusual") of GLEAN|{GLEAN>ANGEL}
 SARI|Indian wrap from South Africa and Rhode Island|Indian wrap|SA (South Africa) + RI (Rhode Island)|SA+RI
+LIMIT|Maximum seen in slim Italian|Maximum|Hidden in "sLIM ITalian"|hid
+PALM|Friend, Mike, finds tropical tree|tropical tree|PAL (friend) + M (Mike, in the phonetic alphabet)|PAL+M
+MAGIC|Wise men catching cold? It's what Santa runs on|what Santa runs on|MAGI (wise men) + C (cold)|MAGI+C
 @c16 Small Serve: Gravy Day
 S#GRAVY O#A#N## CURRANT K#L#T#O SEAFOOD ##N#M#A BUDDY#Y
 GRAVY|Endlessly serious year for Paul Kelly's recipe|Paul Kelly's recipe|GRAVE (serious) without its last letter + Y (year)|GRAV+Y

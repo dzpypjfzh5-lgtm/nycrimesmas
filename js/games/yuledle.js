@@ -24,7 +24,7 @@
   }
 
   CM.register({
-    id: 'yuledle', day: 1, name: 'Yuledle', nyt: 'Wordle', reason: 'word to guess', tag: 'One festive word, a handful of guesses', color: '#1d6b4a', unit: 'Word', files: ['data/yuledle.js'], total: CM_DATA.counts.yuledle, levels, next,
+    id: 'yuledle', day: 1, name: 'Yuledle', nyt: 'Wordle', reason: 'word to guess', tag: 'One festive word, a handful of guesses', color: '#1d6b4a', print: ['holly', 'gum'], unit: 'Word', files: ['data/yuledle.js'], total: CM_DATA.counts.yuledle, levels, next,
     help: '<p>Guess the hidden word. After each guess the tiles change colour.</p><ul><li><b>Green</b>: right letter, right place.</li><li><b>Gold</b>: in the word, but somewhere else.</li><li><b>Grey</b>: not in the word.</li></ul><p>Words run from four to eight letters. You get six guesses at four or five letters, seven at six or seven, and eight at eight.</p><p>Every word belongs to a category, shown at the top. Tap it to change category or fix the word length. Any guess of the right length is accepted, so there’s no arguing with a dictionary. The bulb gives you one letter, once per word.</p>',
     openLevels(level) {
       const s = CM.gameSave('yuledle'), body = el('div');

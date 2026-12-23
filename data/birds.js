@@ -72,7 +72,7 @@ CM_DATA.birds = [
     { n: '___fish', w: ['GOLD','STAR','JELLY','SWORD'] } ] },
   { id: 'b15', g: [
     { n: 'Forms medicine comes in', w: ['LOZENGE','TABLET','CAPSULE','DROPS'] },
-    { n: 'Buddy the Elf’s four main food groups', w: ['CANDY','CANDY CANES','CANDY CORNS','SYRUP'] },
+    { n: 'On Buddy the Elf’s spaghetti', w: ['MAPLE SYRUP','MARSHMALLOWS','M&M’S','POP-TARTS'] },
     { n: 'Cereal crops', w: ['WHEAT','BARLEY','OATS','RYE'] },
     { n: 'Famous Johns', w: ['CLEESE','LENNON','GOODMAN','WAYNE'] } ] },
   { id: 'b16', g: [
@@ -181,7 +181,7 @@ CM_DATA.birds = [
     { n: 'Transformers', w: ['BUMBLEBEE','OPTIMUS PRIME','MEGATRON','STARSCREAM'] },
     { n: '___ pole', w: ['NORTH','TOTEM','MAY','TAD'] } ] },
   { id: 'b37', g: [
-    { n: 'Made out of snow', w: ['SNOWMAN','IGLOO','SNOW ANGEL','SNOW FORT'] },
+    { n: 'Winter Olympic sports', w: ['LUGE','CURLING','BIATHLON','SKELETON'] },
     { n: 'Cocktails', w: ['MARGARITA','MOJITO','NEGRONI','COSMOPOLITAN'] },
     { n: 'Animal Farm residents', w: ['SNOWBALL','NAPOLEON','BOXER','SQUEALER'] },
     { n: '___ Day', w: ['BOXING','GROUNDHOG','PANCAKE','MOTHER’S'] } ] },
@@ -201,7 +201,7 @@ CM_DATA.birds = [
     { n: 'French regions', w: ['CHAMPAGNE','BRITTANY','NORMANDY','BURGUNDY'] },
     { n: '___ year', w: ['LEAP','LIGHT','GAP','SCHOOL'] } ] },
   { id: 'b41', g: [
-    { n: 'On the bed', w: ['BLANKET','DUVET','PILLOW','SHEET'] },
+    { n: 'In the stuffing', w: ['SAGE','ONION','BREADCRUMBS','CHESTNUTS'] },
     { n: 'Terms of endearment', w: ['HONEY','DARLING','PET','SWEETHEART'] },
     { n: 'Fictional pigs', w: ['BABE','PORKY','PIGLET','NAPOLEON'] },
     { n: '___ potato', w: ['HOT','COUCH','SWEET','ROAST'] } ] },
