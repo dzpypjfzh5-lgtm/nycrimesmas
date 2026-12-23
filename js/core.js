@@ -40,14 +40,16 @@
   CM.gameSave = gameSave; CM.putSave = putSave;
 
   // ---------- Settings ----------
-  const DEFAULTS = { look: 'auto', season: 'north', timers: false, snow: true, contrast: false, seen: {} };
+  const DEFAULTS = { look: 'auto', season: null, timers: false, snow: true, contrast: false, seen: {} };
   const settings = CM.settings = Object.assign({}, DEFAULTS, isObj(store.get('settings', {})) ? store.get('settings', {}) : {});
   if (!isObj(settings.seen)) settings.seen = {};
+  // No season chosen yet: go by the time zone, which index.html has already looked up.
+  const season = () => settings.season || window.CM_HOME || 'north';
   function saveSettings() { store.set('settings', settings); applySettings(); }
   const darkQuery = matchMedia('(prefers-color-scheme: dark)');
   function applySettings() {
     const dark = settings.look === 'dark' || (settings.look === 'auto' && darkQuery.matches), r = document.documentElement;
-    r.dataset.theme = dark ? 'dark' : 'light'; r.dataset.season = settings.season; r.dataset.contrast = settings.contrast ? 'high' : 'normal';
+    r.dataset.theme = dark ? 'dark' : 'light'; r.dataset.season = season(); r.dataset.contrast = settings.contrast ? 'high' : 'normal';
     const m = $('meta[name=theme-color]'); if (m) m.content = getComputedStyle(r).getPropertyValue('--paper').trim();
     if (current && current.game && current.game.onTheme) current.game.onTheme();
     if (current && current.timer) current.timer.sync();
@@ -106,7 +108,7 @@
   // ---------- Celebration ----------
   CM.burst = function () {
     if (CM.reduced()) return;
-    const set = settings.season === 'south' ? ['sun', 'mango', 'gum', 'prawn', 'star', 'wave'] : ['star', 'bauble', 'holly', 'flake', 'bell', 'gift'];
+    const set = season() === 'south' ? ['sun', 'mango', 'gum', 'prawn', 'star', 'wave'] : ['star', 'bauble', 'holly', 'flake', 'bell', 'gift'];
     const layer = el('div.burst', { 'aria-hidden': 'true' }); document.body.append(layer);
     for (let i = 0; i < 26; i++) { const p = el('i', { html: CMI.motif(set[i % set.length]) }); const a = Math.random() * 2 - 1; p.style.cssText = 'left:' + (50 + a * 46) + '%;--x:' + (a * 60 + (Math.random() * 40 - 20)) + 'px;--r:' + (Math.random() * 720 - 360) + 'deg;--s:' + (22 + Math.random() * 22) + 'px;animation-delay:' + Math.random() * .5 + 's;animation-duration:' + (1.8 + Math.random()) + 's'; layer.append(p); }
     setTimeout(() => layer.remove(), 3600);
@@ -202,7 +204,7 @@
   function showHelp(def, first) { const s = CM.sheet('How to play', [el('p.kicker', { text: def.name + ' · in the manner of ' + def.nyt }), el('div.prose', { html: def.help }), el('div.row-btns', {}, el('button.btn', { text: first ? 'Play' : 'Got it', onclick: () => s.close() }))]); }
   CM.showHelp = showHelp;
   function choice(label, note, key, opts) {
-    const row = el('div.seg', { role: 'group', 'aria-label': label }, opts.map(o => el('button', { text: o[1], 'aria-pressed': String(settings[key] === o[0]), onclick: e => { settings[key] = o[0]; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); saveSettings(); if (document.body.dataset.view === 'hub') hub(true); } })));
+    const row = el('div.seg', { role: 'group', 'aria-label': label }, opts.map(o => el('button', { text: o[1], 'aria-pressed': String((key === 'season' ? season() : settings[key]) === o[0]), onclick: e => { settings[key] = o[0]; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); saveSettings(); if (document.body.dataset.view === 'hub') hub(true); } })));
     return el('div.setting', {}, el('div', {}, el('b', { text: label }), note ? el('small', { text: note }) : null), row);
   }
   function showSettings() {
@@ -228,7 +230,7 @@
   }
   const BAUBLES = [[200, 52], [186, 68], [212, 74], [194, 88], [176, 96], [220, 98], [206, 108], [164, 122], [186, 118], [230, 124], [212, 130], [194, 136]];
   function scene() {
-    const south = settings.season === 'south', played = CM.games.map(g => doneOf(g) > 0), all = played.every(Boolean);
+    const south = season() === 'south', played = CM.games.map(g => doneOf(g) > 0), all = played.every(Boolean);
     const balls = BAUBLES.map((b, i) => '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="5.200" fill="' + (played[i] ? CM.games[i].color : 'var(--tree-off)') + '"' + (played[i] ? ' stroke="#fff" stroke-width="1.300"' : '') + '/>').join('');
     const star = '<path transform="translate(188 17) scale(.38)" d="m32 5 8 17.600 19.200 2.200-14.200 13.100 3.900 18.900L32 47.300 15.100 56.800 19 37.900 4.800 24.800 24 22.600z" fill="' + (all ? '#e0a526' : 'var(--tree-off)') + '"/>';
     const tree = '<path d="M200 34 220 66h-9l17 24h-11l25 34h-14l12 18h-80l12-18h-14l25-34h-11l17-24h-9z" fill="var(--tree)"/><path d="M193 142h14v14h-14z" fill="#6d452b"/>';
@@ -238,7 +240,7 @@
   }
   // One tap on the front page swaps snow for sand. Same setting as the one in Settings.
   function seasonSwitch() {
-    return el('div.seg.season', { role: 'group', 'aria-label': 'Winter or summer Christmas' }, [['north', 'Winter'], ['south', 'Summer']].map(o => el('button', { text: o[1], 'aria-pressed': String(settings.season === o[0]), onclick: () => { settings.season = o[0]; saveSettings(); hub(true); const b = main().querySelector('.season [aria-pressed=true]'); if (b) b.focus({ preventScroll: true }); } })));
+    return el('div.seg.season', { role: 'group', 'aria-label': 'Winter or summer Christmas' }, [['north', 'Winter'], ['south', 'Summer']].map(o => el('button', { text: o[1], 'aria-pressed': String(season() === o[0]), onclick: () => { settings.season = o[0]; saveSettings(); hub(true); const b = main().querySelector('.season [aria-pressed=true]'); if (b) b.focus({ preventScroll: true }); } })));
   }
   function hub(quiet) {
     if (!quiet) { ++routeToken; unmount(); } document.title = 'The NY Crimesmas'; document.body.dataset.view = 'hub';
@@ -263,7 +265,7 @@
   let snowRaf = 0, snowCv = null;
   function stopSnow() { cancelAnimationFrame(snowRaf); snowRaf = 0; if (snowCv) { snowCv.remove(); snowCv = null; } }
   function startSnow() {
-    stopSnow(); if (!settings.snow || settings.season === 'south' || CM.reduced()) return;
+    stopSnow(); if (!settings.snow || season() === 'south' || CM.reduced()) return;
     const cv = snowCv = el('canvas.snow', { 'aria-hidden': 'true' }); document.body.append(cv); const c = cv.getContext('2d'); if (!c) return;
     let W, H; const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; size(); cv._size = size;
     const fl = Array.from({ length: Math.min(60, Math.round(innerWidth / 9)) }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, v: .00025 + Math.random() * .0005, p: Math.random() * 6 }));
